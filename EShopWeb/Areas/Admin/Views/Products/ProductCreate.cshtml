@@ -1,0 +1,80 @@
+﻿@model ProductViewModel
+
+@{
+    ViewBag.Title = "Product Create";
+    System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions
+    {
+         PropertyNameCaseInsensitive = true,
+         PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
+    };
+}
+
+<h5>@ViewData["Title"]</h5>
+<hr />
+<div class="row" ng-controller="productcreate">
+    <div class="col-md-7">
+        @using (Html.BeginForm("ProductCreate", "Products", new { Area="Admin" }, FormMethod.Post,true, new { enctype = "multipart/form-data" }))
+        { 
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.Label("Category Name", "Category Name", htmlAttributes: new { @class = "control-label", @for = "ProductSubCategoryID" })
+                @Html.DropDownListFor(model => model.ProductSubCategoryID, (List<SelectListItem>)ViewData["ProductSubCategoryID"], htmlAttributes: new { @class = "form-control", placeholder = "SubCategory Name" })
+                @Html.ValidationMessageFor(model => model.ProductSubCategoryID, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ReOrderLevel, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.ReOrderLevel, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ReOrderLevel, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.TaxInclude, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.TaxInclude)
+                @Html.ValidationMessageFor(model => model.TaxInclude, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TaxRate" class="control-label"></label>
+                <input asp-for="TaxRate" class="form-control" />
+                <span asp-validation-for="TaxRate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProductImage" class="control-label"></label>
+                <input asp-for="ProductImage" type="file" class="form-control" />
+                <span asp-validation-for="ProductImage" class="text-danger"></span>
+            </div>
+
+            <div class="clearfix">&nbsp;</div>
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-default btn-info" />
+                @Html.ActionLink("Back to Products", "ProductList", null, null, new { @class = "btn btn-default btn-info" })
+            </div>
+        }
+    </div>
+ 
+</div>
+
+<script type="text/javascript">
+
+        myapp.controller("productcreate", ['$scope','$log', '$http', function ($scope,$log,$http) {
+ 
+  
+           
+    }]);
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_AdminValidationScriptsPartial");
+    }
+}

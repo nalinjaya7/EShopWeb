@@ -1,0 +1,16 @@
+﻿ 
+@{ 
+    string SearchText = Convert.ToString(ViewData["SearchWord"]);
+    int pageIndex = Convert.ToInt32(ViewData["pageIndex"]);
+    int pageSize = Convert.ToInt32(ViewData["pageSize"]);
+}
+
+<p>Search all products for <strong>@ViewData["SearchWord"]</strong> </p>
+@if (SearchText != "")
+{
+    <vc:products-by-search search-text="@SearchText" page-size="@pageSize" page-index="@pageIndex"></vc:products-by-search>
+}
+else
+{
+    <p>No results found.</p> 
+}

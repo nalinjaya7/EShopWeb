@@ -1,0 +1,46 @@
+﻿ 
+@model ShoppingCartItemViewModel
+ 
+ 
+<div class="modal-header btn-info"> 
+    <div style="width:90%"  class="modal-title control-label col-xl-11 col-lg-11 col-md-11 col-sm-11">Add To Cart</div>
+    <div class="modal-title control-label col-xl-1 col-lg-1 col-md-1 col-sm-1" ng-click="$ctrl.cancel()">X</div>
+</div>
+<div class="modal-body" id="modal-body">
+    <script type="text/ng-template" id="alert.html">
+        <div ng-transclude></div>
+    </script>
+    <div uib-alert ng-repeat="alert in alerts" template-url="alert.html" dismiss-on-timeout="5000" ng-class="'alert-'+alert.type" close="closeAlert($index)">
+        {{alert.msg}}
+    </div>
+    <div class="form-group row">
+        <div for="Productlist" class="control-label col-xl-4 col-lg-4 col-md-4 col-sm-4"></div>
+        <div class="control-label col-xl-8 col-lg-8 col-md-8 col-sm-8">
+           {{productobj.Name}}
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="control-label col-xl-4 col-lg-4 col-md-4 col-sm-4">Stock</div>
+        <div class="control-label col-xl-8 col-lg-8 col-md-8 col-sm-8">
+           {{productobj.CurrentInventory.Quantity}}&nbsp;&nbsp;{{productobj.CurrentInventory.UnitTypeName}}
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="control-label col-xl-4 col-lg-4 col-md-4 col-sm-4">Price</div>
+        <div class="control-label col-xl-8 col-lg-8 col-md-8 col-sm-8">
+             {{productobj.CurrentInventory.SellingPrice | currency}}&nbsp;
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="control-label col-xl-4 col-lg-4 col-md-4 col-sm-4">Qty</div>
+        <div class="control-label col-xl-8 col-lg-8 col-md-8 col-sm-8">
+            <input ng-pattern="/^(0|[0-9][0-9]*)$/" type="number" id="qty" name="qty" ng-model="Quantity" class="form-control" />
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="btn btn-primary" type="button" ng-click="$ctrl.ok()">Add To Cart</button>
+    <button class="btn btn-primary" type="button" ng-click="$ctrl.cancel()">Cancel</button>
+</div>
+
+ 

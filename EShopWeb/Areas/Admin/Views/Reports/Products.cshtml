@@ -1,0 +1,98 @@
+﻿@model ProductsReportModel
+@{
+    ViewBag.Title = "Orders Report"; 
+    System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
+    };
+}
+
+<form asp-action="Products" asp-controller="Reports" method="post">
+    <div class="row" ng-controller="productreport">
+        <div class="col-md-12">
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="row">
+                @Html.Label("Product Report", "Product Report", htmlAttributes:new {@class="Headingclass"})
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ProductSubCategoryID, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownListFor(model => model.ProductSubCategoryID, (SelectList)ViewBag.ProductSubCategoryID, new { id = "ProductSubCategoryID", name = "ProductSubCategoryID", @class = "form-control", ng_change = "categoryChanged(selectedsubcategory)", ng_options = "item.text for item in productSubCategories track by item.value", ng_model = "selectedsubcategory" })
+                        @Html.ValidationMessageFor(model => model.ProductSubCategoryID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                     <div class="form-group">
+                        @Html.LabelFor(model => model.ProductID, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownListFor(model => model.ProductID,null, new { @class = "form-control", ng_options = "item.text for item in Products track by item.value", ng_model = "selectedproduct" })
+                        @Html.ValidationMessageFor(model => model.ProductID, "", new { @class = "text-danger" })
+                    </div> 
+                </div>
+            </div>
+            <div class="row"> 
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FromDate, htmlAttributes: new { @class = "control-label" })
+                        @Html.EditorFor(model => model.FromDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ToDate, htmlAttributes: new { @class = "control-label" })
+                        @Html.EditorFor(model => model.ToDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.ToDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="text-align:end;">
+                <input type="submit" class="btn btn-default btn-info" value="View Report" />
+            </div>
+        </div>
+    </div>
+</form>
+@if (Context.Request.Method == "POST")
+{
+    <vc:product-reports product-id="@Model.ProductID" from-date="@Model.FromDate" to-date="@Model.ToDate"></vc:product-reports>
+}
+ 
+<script type="text/javascript">
+        myapp.controller("productreport", ['$scope','$log', '$http', function ($scope,$log,$http) {
+
+        $scope.progressvar=false;
+        $scope.$on('http.request', () => {
+            $scope.progressvar=true;
+        });
+
+        $scope.$on('http.response', () => {
+            $scope.progressvar=false;
+        });
+         
+        $scope.productSubCategories = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.ProductSubCategoryID,options));
+        $scope.Products = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.ProductID,options));
+
+        $scope.productid=@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ProductID));
+        $scope.ProductSubCategoryID = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ProductSubCategoryID));
+        $scope.selectedsubcategory=$scope.productSubCategories.find(v=>v.value == $scope.ProductSubCategoryID);
+        if($scope.Products.length > 1){
+            $scope.selectedproduct = $scope.Products.find(d=>d.value == $scope.productid);
+        }
+        $scope.categoryChanged = function (ProductCategory) {  
+            $http({
+                method: 'GET',
+                url: '@Url.Action("GetSubCategoryAndProduct", "ProductSubCategories")/' + ProductCategory.value
+            }).then(function success(result) {
+                $scope.Products = result.data.products;
+                $scope.selectedproduct = $scope.Products.find(d=>d.value == $scope.productid);           
+            }, function error(eror) {
+
+            });
+        } 
+    }]);
+</script>
+
+

@@ -1,0 +1,33 @@
+﻿@model ProductCategoryViewModel
+
+@{
+    ViewBag.Title = "Product Category Create";
+}
+
+<h5>@ViewData["Title"]</h5>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="ProductCategoryCreate" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+            </div>           
+            <div class="form-group">
+                <div>
+                    <input type="submit" value="Create" class="btn btn-default btn-info" />
+                    @Html.ActionLink("Back to Product Categories", "ProductCategoryList", null, null, new { @class = "btn btn-default btn-info" })
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_AdminValidationScriptsPartial");
+    }
+}
+
+ 

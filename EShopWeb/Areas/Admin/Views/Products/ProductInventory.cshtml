@@ -1,0 +1,248 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+@model EShopWeb.Models.ProductViewModel
+@{
+    ViewBag.Title = "Product Inventory";
+    SelectList units = (SelectList)ViewData["unitTypes"];
+    string GetRequestVerificationToken()
+    {
+        return Xsrf.GetAndStoreTokens(Context).RequestToken;
+    }
+}
+<div>
+    <div class="pageheadertitle">
+        <h5>@ViewData["Title"]</h5>
+    </div>   
+</div>
+<br/>
+<div ng-controller="ModalDemoCtrl as $ctrl">
+    <hr />
+    <dl class="row">         
+        <dt class = "col-sm-2">
+        @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+        @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+        @Html.DisplayNameFor(model => model.ItemCode)
+        </dt>
+        <dd class = "col-sm-10">
+        @Html.DisplayFor(model => model.ItemCode)
+        </dd>         
+    </dl>
+    <hr />
+    <dl class="row col-md-7">
+        <table class="webgrid-table">
+            <thead>
+                <tr class="webgrid-header btn-info" style="color:white">
+                    <th>Code</th>
+                    <th>Batch No</th>
+                    <th>Quantity</th>
+                    <th>Selling Price</th>
+                    <th>UnitType Name</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+
+            @{
+                foreach (InventoryViewModel item in Model.Inventories)
+                {
+                    <tr class="webgrid-row-style">
+                                    <td>
+                            @item.Code
+                                    </td>
+                                    <td>
+                            @item.BatchID
+                                    </td>
+                                    <td>
+                            @item.Quantity
+                                    </td>
+                                    <td>
+                            @item.SellingPrice
+                                    </td>
+                                    <td>
+                            @item.UnitTypeName
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                </tr>
+                }
+            }                                  
+
+            </tbody>
+        </table>
+    </dl> 
+
+<div class="clearfix">&nbsp;</div>
+
+<div class="modal-demo">
+    <script type="text/ng-template" id="alert.html">
+       <div ng-transclude></div>
+    </script>
+    <script type="text/ng-template" id="myModalContent.html">
+        <div class="modal-header btn-info">
+            <h3 class="modal-title" id="modal-title">Add Inventory </h3>
+        </div>
+        <div class="modal-body" id="modal-body">           
+            <div uib-alert ng-repeat="alert in $ctrl.alerts" template-url="alert.html" dismiss-on-timeout="5000" ng-class="'alert-'+alert.type" close="$ctrl.closeAlert($index)">
+                {{alert.msg}}
+            </div>
+            <div class="row form-group">
+                <label class="control-label col-md-4">Product Name</label>
+                <div style="margin-top:6px;padding-left:0px;" class="col-md-8">
+                    <label class="control-label col-md-8">{{$ctrl.productName}}</label>
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="control-label col-md-4">Unit Type</label>
+                <div class="col-md-8">
+                    <select id="unitcode" name="unitcode" ng-model="$ctrl.selectedUnitTypeID" class="form-control col-md-8">
+                      <option ng-repeat="unit in $ctrl.unitTypes track by unit.Value" value="{{unit.Value}}">{{unit.Text}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="control-label col-md-4">Quantity</label>
+                <div class="col-md-8">
+                 <input ng-pattern="/^[0-9]{1,15}(\.[0-9]{0,2})?$/" type="number" id="qty" name="qty" ng-model="$ctrl.Quantity" class="form-control col-md-8" />
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="control-label col-md-4">Purchase Price</label>
+                <div class="col-md-8">
+                 <input ng-pattern="/^[0-9]{1,15}(\.[0-9]{0,2})?$/" type="number" id="purchasePrice" name="purchasePrice" ng-model="$ctrl.purchasePrice" class="form-control col-md-8" />
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="control-label col-md-4">Selling Price</label>
+                <div class="col-md-8">
+                 <input ng-pattern="/^[0-9]{1,15}(\.[0-9]{0,2})?$/" type="number" id="sellingPrice" name="sellingPrice" ng-model="$ctrl.sellingPrice" class="form-control col-md-8" />
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary btn-info" type="button" ng-click="$ctrl.ok()">Save</button>
+            <button class="btn btn-primary btn-info" type="button" ng-click="$ctrl.cancel()">Cancel</button>
+        </div>
+    </script>
+
+    <input type="button" value="Add New Inventory" ng-click='$ctrl.openComponentModal()' class="btn btn-default btn-info" />
+    @Html.ActionLink("Back to Products", "ProductList", null, null, new { @class = "btn btn-default btn-info" })
+</div>
+    
+</div>
+<script type="text/javascript">
+
+    myapp.controller('ModalDemoCtrl', function ($uibModal,$route) {
+      var $ctrl = this;
+      $ctrl.unitTypes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(units));
+      $ctrl.productName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Name));
+      $ctrl.productEnID = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.EnID));
+      $ctrl.animationsEnabled = true;
+
+      $ctrl.reloadpage = function(){ 
+          window.location = '/Admin/Products/ProductInventory/'+$ctrl.productEnID; 
+      }
+
+      $ctrl.openComponentModal = function () {
+         
+        var modalInstance = $uibModal.open({
+          animation: $ctrl.animationsEnabled,
+          component: 'modalComponent',
+          resolve: {
+            unitTypes: function () {                
+              return $ctrl.unitTypes;
+            },
+            productname: function(){
+                return $ctrl.productName;
+            },
+            productEnID: function(){
+                return $ctrl.productEnID;
+            }
+          }
+        });   
+        
+        modalInstance.result.then(function () {
+          $ctrl.reloadpage();
+        });
+
+      }; 
+    });
+      
+    myapp.component('modalComponent', {
+      templateUrl: 'myModalContent.html',
+      bindings: {
+        resolve: '<',
+        close: '&',
+        dismiss: '&'
+      },
+      controller:['$http', function ($http) {
+        var $ctrl = this;
+        $ctrl.alerts = [];
+        $ctrl.unitTypes={};
+        $ctrl.productName='';
+        $ctrl.Quantity=0;
+        $ctrl.selectedUnitTypeID;
+        $ctrl.productEnID;
+        $ctrl.purchasePrice;
+        $ctrl.sellingPrice;
+        
+        $ctrl.$onInit = function () {
+           $ctrl.unitTypes = $ctrl.resolve.unitTypes;  
+           $ctrl.productName = $ctrl.resolve.productname;  
+           $ctrl.productEnID = $ctrl.resolve.productEnID;           
+        };
+
+        $ctrl.ok = function () {
+            if($ctrl.selectedUnitTypeID == undefined){
+                $ctrl.alerts.push({ msg: 'Please select unittype', type: 'danger' });
+            }
+            else if ($ctrl.Quantity == null || $ctrl.Quantity <= 0) {
+                $ctrl.alerts.push({ msg: 'Please enter Quantity', type: 'danger' });
+            }
+            else if ($ctrl.purchasePrice == null || $ctrl.purchasePrice <= 0) {
+                $ctrl.alerts.push({ msg: 'Please enter Purchase Price', type: 'danger' });
+            }
+            else if ($ctrl.sellingPrice == null || $ctrl.sellingPrice <= 0) {
+                $ctrl.alerts.push({ msg: 'Please enter Selling Price', type: 'danger' });
+            }
+            else{ 
+                $http({
+                    method: 'POST',
+                    url: '/Admin/Products/InsertInventory/'+ $ctrl.productEnID,
+                    headers:{"RequestVerificationToken":"@GetRequestVerificationToken()"},
+                    data: {
+                        "ProductID":10,
+                        "Quantity": parseFloat($ctrl.Quantity),
+                        "UnitTypeID": parseInt($ctrl.selectedUnitTypeID),
+                        "PurchasePrice":parseFloat($ctrl.purchasePrice),
+                        "SellingPrice": parseFloat($ctrl.sellingPrice)
+                    }
+                }).then(function successCallback(response) {
+                    $ctrl.alerts.push({ msg: response.data, type: 'success' });                     
+                    $ctrl.close({$value: 'ok'});                   
+                }, function errorCallback(response) {
+                    if(response.status == 500){
+                        $ctrl.alerts.push({ msg: response.data, type: 'danger' });
+                    }
+                    else{
+                        $ctrl.alerts.push({ msg: response.statusText, type: 'danger' });
+                    }                    
+                });                  
+            }            
+        };
+
+        $ctrl.cancel = function () { 
+          $ctrl.dismiss({$value: 'cancel'});
+        };
+
+        $ctrl.closeAlert = function (index) {
+            $ctrl.alerts.splice(index, 1);
+        };
+      }]
+    });
+ 
+
+</script> 

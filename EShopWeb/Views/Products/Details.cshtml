@@ -1,0 +1,107 @@
+﻿@using EShopWeb.Common
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf 
+@inject IConfiguration config
+@model ProductViewModel
+@{ 
+    string GetAntiXsrfRequestToken()
+    {
+        return Xsrf.GetAndStoreTokens(Context).RequestToken;
+    }
+}
+
+<div>
+    <div>
+        <h5>@ViewData["Title"]</h5>
+    </div>
+</div>
+<br />
+
+<div class="form-group">   
+    <div class="productdetail" ng-controller="myCtrl">
+        <h4 class="text-nowrap overflow-hidden shoppingcartcell" title="{{product.Name}}">
+            {{product.Name}}               
+        </h4>
+        <img ng-src="{{product.Image}}" title="{{product.Name}}" class="responsivedetailimages" />
+        <div class="shoppingcartcell">
+            <div class="text-green" ng-if="product.IsInventoryAvailable">In Stock</div>
+            <div class="text-danger" ng-if="!product.IsInventoryAvailable">Out Of Stock</div>
+            <div class="text-green">{{product.IsInventoryAvailable ? 'Price ' + (product.SellingPrice | currency) : '&nbsp;'}}</div>
+        </div>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <input type="button" id="filterButton" ng-click='open(product)' name="add_to_cart" class="btn btn-info addtocartbutton" value="Add to Cart" />
+        }  
+    </div>
+</div> 
+<strong>
+    <a asp-area="" asp-route-pageIndex="0" asp-route-id="@Model.ProductSubCategory.EnID" asp-controller="ProductSubCategories" asp-action="GetSubCategoryWithProduct">Similar Products</a>
+</strong>
+<script type="text/javascript">
+
+    myapp.controller('myCtrl', function ($scope, $uibModal,tmhDynamicLocale) {
+
+        tmhDynamicLocale.set(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(config["CurrentCulture:UICulture"])));
+        $scope.id = 0;
+        $scope.product = null;
+        $scope.open = function (product) {
+            $scope.product = product;
+            var modalContent = $uibModal.open({
+                templateUrl: '/ShoppingCarts/AddToCart',
+                controller: 'ModalInstanceCtrl',
+                controllerAs: '$ctrl',
+                resolve: {
+                    product: function () {
+                        return $scope.product;
+                    }
+                }
+            });
+        }
+        $scope.product = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
+ 
+    });
+
+    myapp.controller('ModalInstanceCtrl', function ($scope, $http, $uibModalInstance, product) {
+        $scope.alerts = [];
+        var $ctrl = this;
+        $scope.productobj = product;
+        $scope.Quantity=0; 
+
+        $ctrl.ok = function () { 
+        if ($scope.Quantity > 0 && $scope.productobj != null)
+        {
+            $http({
+                method: 'POST',
+                url: '/ShoppingCarts/PostAddToCart/' + $scope.productobj.CurrentInventory.EnID,
+                headers:{"RequestVerificationToken":"@GetAntiXsrfRequestToken()"},
+                data: { 
+                        "Quantity": $scope.Quantity,
+                        "InventoryID":0
+                } 
+            }).then(function successCallback(response) {                   
+                $scope.alerts.push({ msg: response.data, type: 'success' });
+                $uibModalInstance.close('ok');
+            }, function errorCallback(response) { 
+                if(response.status == 500){
+                    $ctrl.alerts.push({ msg: response.data, type: 'danger' });
+                }
+                else{
+                    $ctrl.alerts.push({ msg:"Internal Server Error", type: 'danger' });
+                }
+            });
+        }
+        else { 
+            $scope.alerts.push({ msg: 'Please select unit type and enter quantity', type: 'danger' });
+        }
+        };
+
+        $ctrl.cancel = function () {
+            $uibModalInstance.dismiss('cancel');
+        };
+
+        $scope.closeAlert = function (index) {
+            $scope.alerts.splice(index, 1);
+        }; 
+
+    });
+
+</script>

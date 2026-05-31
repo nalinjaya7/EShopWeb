@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html ng-app="salesApp" lang="en">
+<head>
+ 
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EShop</title>
+    <environment include="Development">
+        <script type="text/javascript" src="~/lib/angular.js/angular.js"></script>
+        <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" asp-append-version="true" />
+    </environment>
+    <environment include="Production">
+        <script type="text/javascript" src="~/lib/angular.js/angular.min.js"></script>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    </environment>
+    @{
+        await Html.RenderPartialAsync("_AngularAdminGridUIScriptPartial"); 
+    }
+ 
+    <link rel="stylesheet" href="~/css/glyphiconIcons.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bootstrap.css" asp-append-version="true" />
+    <script type="text/javascript">
+        var myapp = angular.module("salesApp", ["ui.bootstrap", "ui.grid", "ui.grid.pagination", "ui.grid.edit", "ui.grid.rowEdit", "ui.grid.exporter", "720kb.datepicker", "ui.grid.selection", "ui.grid.exporter","ngRoute"])
+        .config(['$httpProvider', function($httpProvider) {
+          $httpProvider.interceptors.push('httpInterceptor');
+        }])
+        .factory('httpInterceptor', ['$q', '$rootScope', function($q, $rootScope) {
+
+        $rootScope.progressvar = false;
+
+        $rootScope.$on('http.request', () => {
+            $rootScope.progressvar = true;
+        });
+
+        $rootScope.$on('http.response', () => {
+            $rootScope.progressvar = false;
+        });
+
+          let requestCount = 0;
+          return {
+            request: function(config) {
+              requestCount++;
+               $rootScope.$broadcast('http.request');
+              return config;
+            },
+            response: function(response) {
+              requestCount--;
+              if (requestCount === 0) {
+                $rootScope.$broadcast('http.response');
+              }
+              return response;
+            },
+           responseError: function(rejection) {
+              requestCount--;
+              if (requestCount === 0) {
+                 $rootScope.$broadcast('http.response');
+              }
+              return $q.reject(rejection);
+            },
+            isPending: function() {
+              return requestCount > 0;
+            }
+          };
+        }]);
+    </script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class=" navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow btn-info">
+            <div class="container1">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"> </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="nav navbar-nav flex-grow-1 text-white adminNavItem">
+                        <li class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownGeneral" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                General
+                                <span class=""></span>
+                            </a>
+                            <ul class="dropdown-menu"> 
+                                <li class="btn-info"><a class="nav-link" asp-area="Admin" asp-controller="UnitTypes" asp-action="UnitTypeList">Unit Types</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownProducts" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Products
+                                <span class=""></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="btn-info"><a class="nav-link" asp-area="Admin" asp-controller="Products" asp-action="ProductList">Products List</a></li>
+                                <li class="btn-info"><a class="nav-link" asp-area="Admin" asp-controller="ProductCategories" asp-action="ProductCategoryList">Product Categories</a></li>
+                            </ul>
+                        </li> 
+                        <li class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownReports" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Reports
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="btn-info"><a class="nav-link" asp-area="Admin" asp-controller="Reports" asp-action="Users">Users</a></li>
+                                <li class="btn-info"><a class="nav-link" asp-area="Admin" asp-controller="Reports" asp-action="ShoppingCarts">Orders</a></li>
+                                <li class="btn-info"><a class="nav-link" asp-area="Admin" asp-controller="Reports" asp-action="Products">Products</a></li>
+                            </ul>
+                        </li>
+                        <li><a class="nav-link" asp-area="Admin" asp-controller="EShopUsers" asp-action="UsersList">Users</a></li>
+                    </ul>  
+                    <partial name="_LoginPartial" />
+                </div> 
+            </div>
+        </nav> 
+    </header>
+
+
+    <main role="main" class="adminpb-3">
+            <div ng-if="progressvar" class="loading-indicator">
+                <img src="~/images/progress.gif" />
+            </div>
+            @RenderBody()
+        </main>
+     
+   
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2023 - EShop 
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> 
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

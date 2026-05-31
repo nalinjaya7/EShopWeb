@@ -1,0 +1,42 @@
+﻿@using EShopModels.Common
+@model LoginView
+ 
+<link rel="stylesheet" href="~/css/login.css" />
+
+
+<div class="wrapper">
+    <div class="title">
+        Login
+    </div>
+    <form novalidate asp-action="LoginUser" asp-controller="EShopUsers" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="field">
+            <input asp-for="UserName" required />
+            <label asp-for="UserName"></label>
+        </div>
+        <div class="field">
+            <input asp-for="Password" required />
+            <label asp-for="Password"></label>
+        </div>
+        <div class="content">
+            <div class="checkbox">
+                <input asp-for="RememberMe" type="checkbox" class="rememberme" id="RememberMe">
+                <label asp-for="RememberMe"></label>
+            </div> 
+        </div>
+        <div class="field">
+            <input type="submit" value="Login">
+        </div>
+        <div class="signup-link">
+            Not a member? <a asp-action="Register" asp-controller="EShopUsers">Signup now</a> 
+        </div>
+    </form>
+</div>
+ 
+ 
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

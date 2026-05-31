@@ -1,0 +1,20 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+<ul class="navbar-nav adminNavItem" style="float: inline-end;">
+@if (User.Identity.IsAuthenticated)
+{
+    <li class="nav-item">
+        <a  class="nav-link text-dark" asp-area="" asp-page="/Home/Index" title="Manage">Hello @User.Identity.Name!</a>
+    </li>
+    <li class="nav-item">
+        <a asp-area="Admin" asp-controller="EShopUsers" asp-action="Logoff" class="nav-link btn btn-link text-dark">Logout</a>
+    </li>
+}
+else
+{
+    
+    <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="EShopUsers" asp-action="LoginUser">Login</a>
+    </li>
+}
+</ul>

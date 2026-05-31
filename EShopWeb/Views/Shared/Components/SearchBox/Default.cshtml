@@ -1,0 +1,89 @@
+﻿@using EShopModels;
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+@model List<SearchBoxModel>  
+@{
+    var model = this.Model; 
+    string GetAntiXsrfRequestToken()
+    {
+        return Xsrf.GetAndStoreTokens(Context).RequestToken;
+    }
+}
+
+  <div class="topnavsearch">
+    <div ng-controller="DemoCtrl" ng-cloak class="search-container"> 
+        <form asp-action="Search" asp-controller="Home" name="searchForm"> 
+                    <div layout-gt-sm="row" style="background-color: white">
+                        <md-autocomplete flex required
+                                         md-input-name="autocompleteField"
+                                         md-input-minlength="2"
+                                         md-input-maxlength="18"
+                                         md-no-cache="noCache"
+                                         md-selected-item="selectedItem"
+                                         md-search-text="searchText"
+                                         md-items="item in querySearch(searchText)"
+                                         md-item-text="item.display"
+                                         md-escape-options="clear"
+                                         md-require-match=""  
+                                         input-aria-describedby="favoriteStateDescription">
+                            <md-item-template>
+                            <a href="{{item.url}}">
+                               <span md-highlight-text="searchText">{{item.display}}</span>
+                            </a>                             
+                            </md-item-template>
+                            <div ng-messages="searchForm.autocompleteField.$error" ng-if="searchForm.autocompleteField.$touched">
+                                <div ng-message="required">You <b>must</b> have a favorite product.</div>
+                                <div ng-message="md-require-match">Please select an existing product.</div>
+                                <div ng-message="minlength">Your entry is not long enough.</div>
+                                <div ng-message="maxlength">Your entry is too long.</div>
+                            </div>
+                        </md-autocomplete>
+                        <button type="submit">
+                            <i class="glyphicon glyphicon-search"></i>
+                        </button>                     
+                    </div>
+                </form> 
+    </div>
+</div> 
+
+
+<script type="text/javascript">
+
+      myapp.factory('SearchService', function($http,$q) {
+          return {
+            getSearchResult: function(texttosearch) {
+                var defereed = $q.defer();
+                return $http.get('/home/SearchProduct/' + texttosearch).then(
+                function successCallback(response){
+                      defereed.resolve(response);
+                      return defereed.promise;
+                },
+                function errorCallback(error){
+                     defereed.reject(error);
+                     return defereed.promise;
+                }); 
+            }
+          }
+      });
+
+    myapp.controller('DemoCtrl', function ($scope,SearchService) {
+      $scope.states        = null;
+      $scope.selectedItem  = null;
+      $scope.searchText    = null;
+  
+      $scope.querySearch = function(query)
+      {
+         return SearchService.getSearchResult(query).then(function(response){
+              return response.data.map(function (state) { 
+                return {
+                  value: state.enID,
+                  display: state.name,
+                  url:state.productUrl
+                }
+              }) 
+         }).catch(function(response){
+            console.log(response);
+         });
+      }
+
+      });
+</script> 

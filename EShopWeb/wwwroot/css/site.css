@@ -1,0 +1,986 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+ 
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+ 
+.colorspringgreen {
+    color: springgreen;
+}
+
+.colorred {
+    color: red;
+}
+ 
+.nav > li > a {
+    position: relative;
+    display: block;
+    padding: 10px 15px;
+    color: #fff;
+}
+
+.nav > li > a:hover, .nav > li > a:focus {
+    text-decoration: none;
+    background-color: #39b3d7;
+}
+
+#loading-image {
+    position: absolute;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+}
+
+.shoppingcartcell {
+    position: relative;
+    min-height: 1px;
+    font-size: clamp(0.5rem, 1.6vw, 1rem);
+}
+
+.headingItem {
+    font-size: clamp(0.5rem,1.6vw,1rem);
+}
+
+.paginationfont {
+    font-size: clamp(0.5rem, 1.6vw, 1rem);
+}
+
+.inputsearch {
+    width: 71%;
+    float: right;
+}
+ 
+.pageheadertitle {
+    float: left;
+    width: 45%;
+}
+
+.pageheadermenu {
+    float: right;
+    width: 45%;
+    text-align: right;
+}
+
+.dropdown-menu {
+    padding: 0px 0px;
+    right:0px;
+    left:84vw;
+}
+
+.dropdown-menu > li > a {
+    color: white;
+    padding-left: 10px;
+}
+
+.navbar-nav .nav-item a {
+    position: relative;
+    display: block;
+    padding: 1px 11px;
+    color: #fff !important;
+}
+
+.navbar-nav > li > a {
+     padding-top: 0px; 
+     padding-bottom: 0px; 
+    align-content:center;
+}
+
+.navbar-nav > li {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    align-content: center;
+}
+
+.flex-container {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.flex-container > label {
+    width: 30%;
+    margin: 10px;
+    text-align: right;
+} 
+
+.homeSearchBox {
+    width: 93%;
+    height: 3em; 
+    border: unset; 
+}
+
+.leftmenu {
+    float: left;
+    width: 15%;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #1ddaf2;
+    overflow-x: hidden;
+    transition: 0.5s; 
+}
+
+.leftmenu a { 
+    display: block;
+    transition: 0.3s;
+}
+
+.leftmenu .closebtn {
+    position: absolute;
+    top: 0;
+    right: 1.78rem;
+    font-size: 2.57rem;
+    margin-left: 3.57rem;
+}
+
+.rightsection {
+    flex-grow: 1;
+    float: right;
+    width: 15%;
+    overflow-x: hidden;
+    min-height: 100vw;
+    height: 100%;
+    background-color: #ececec;;
+    font-weight: 900;
+    color: white;
+    font-size:2rem;
+    text-align:center;
+}
+
+.bodystyle {  
+    width:69%;
+    padding: 5px;
+    display: inline-block;
+}
+
+
+.left-dropdown-mainmenu {
+    margin: 0;
+    font-size: clamp(0.3rem, calc(1.1vw + 0.1rem), 1rem);
+    color: #212529;
+    list-style: none;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.25rem;
+    width: 98%;
+    font-weight: bold;
+    color: wheat;
+    background-color: #1ddaf2;
+    text-align:left;
+}
+
+.left-dropdown-mainmenu > li > a {
+    color: white;
+    padding-left: clamp(0.2rem,0.1vw,0.6rem);
+}
+
+.left-dropdown-mainmenu li :hover {
+    list-style-type: none;
+    background-color: #1ddaf2;
+}
+
+.left-dropdown-menu {     
+    margin: 0;
+    font-size: 1rem;
+    color: #212529;    
+    list-style: none;    
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.25rem;
+}
+
+.left-dropdown-menu > li > a {
+    color: white;
+    padding-left: clamp(0.3rem,0.2vw,0.6rem);
+}
+
+.left-dropdown-menu li :hover {
+    list-style-type: none;
+    background-color: #1ddaf2;
+}
+ 
+.text-green {
+    font-weight:bold;
+    color: green;
+}
+
+#companylogo { 
+    display:flex;
+}
+
+.pageheading {
+    font-size: clamp(1rem, 1.6vw, 2rem);
+}
+
+.navbar-toggler{
+    padding:0px;
+}
+
+.productBox {
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: clamp(0.3rem, 1.1vw,0.4rem);
+    margin: 4px;
+    width: 19%;
+    height: 18%;
+    display: inline-block;
+}
+
+.gridcell-number-align {
+    text-align: right;
+}
+
+.gridwatermark {
+    position: absolute;
+    top: 80px;
+    opacity: 0.25;
+    font-size: 3em;
+    width: 100%;
+    text-align: center;
+    z-index: 1000;
+}
+
+
+.btn-info:hover {
+    color: #fff;
+    background-color: #0dcaf0;
+    border-color: #269abc;
+}
+
+.loading-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.71rem;
+    color: white;
+}
+
+.container {
+   display:flex;
+   flex-wrap:wrap;
+    padding-left: 0;
+    padding-right: 0;
+    margin-right: 0;
+    margin-left:0;
+}
+
+#companylogodiv{
+    width:19%;
+}
+
+.responsiveimages{
+    width:100%; 
+    height:auto;
+}
+
+.responsivedetailimages {
+    width: 40%;
+    height: auto;
+}
+
+.homemenuItem {
+    text-decoration: none;
+    font-size: calc(1rem,0.4vw); 
+}
+.addtocartbutton {
+    width: 100%;
+    height: 15%;
+    margin-top: 5px;
+    padding: 0.2em 0.3em; 
+}
+ 
+#profilemenu {
+    display:none;
+    z-index:10;
+    transition: transform 250ms ease-in-out; 
+    width:7.92rem;
+}
+ 
+.navbar-nav {
+    flex-direction: row;
+}
+.topnav {
+    overflow: hidden;
+}
+
+.topnav img {
+    float: left;
+    display: block;
+    color: black;
+    text-align: center;   
+    text-decoration: none;
+}
+
+.topnav a {
+    float: left;
+    display: block;
+    color: black;
+    text-align: center;   
+    text-decoration: none;
+}
+
+.topnav input[type=text] {
+    float: right;
+    padding: 6px;
+    border: none;
+    margin-top: 8px;
+    margin-right: 16px;
+    font-size: 1.21rem;
+}
+ 
+#openSidebarMenuIcn {
+    display: none;
+}
+  
+.leftmenu {
+    position: relative;
+}
+
+.navbar {
+    margin-bottom: 0px;
+}
+
+.container-fluid {
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.topsidebarIconToggle {
+    transition: all 0.3s;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    z-index: 99;    
+    text-align: right; 
+}
+
+#navbartop {
+    background-color: #0dcaf0;
+}
+#shoppingGrid {
+    overflow: auto;
+    width: 65vw
+}
+ 
+#openleftSidebarMenu{
+
+}
+ 
+#authcontainer {
+    text-align: right; 
+}
+ 
+@media screen and (max-width: 1400px) {
+    html {
+        font-size: 14px;
+    }
+    #profilemenu {
+        transform: translateY(-5px);
+        right: 10px;
+    } 
+
+    #containerm > #sidebarMenu {
+        transform: translateX(0px);
+    } 
+
+    #openSidebarMenuIcn {
+        display: none;
+    }
+ 
+    .leftmenu {
+        display: block;
+        position: absolute; 
+    } 
+
+    .rightsection {
+        width: 15%;
+        text-align:center;
+    }
+
+    .bodystyle {
+        width: 69%;
+        padding: 5px;
+        display: inline-block;
+    }
+
+    .productBox {
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: clamp(0.3rem, 1.1vw, 0.4rem);
+        margin: 4px;
+        width: 19%;
+        height: 18%;
+        display: inline-block;
+    }
+
+    .layout-gt-sm-row{
+        display:flex;
+    }
+    #shoppingGrid {
+        overflow: auto;
+        width: 65vw
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    html {
+        font-size: 14px;
+    }
+    .leftmenu {
+        display: block;
+        position: absolute;
+    }
+    #profilemenu {
+        transform: translateY(-5px);
+        right: 10px;
+    } 
+    #containerm > #sidebarMenu {
+        transform: translateX(0px); 
+    } 
+    #openSidebarMenuIcn {
+        display: none;
+    }  
+    .rightsection {
+        width: 15%;
+    }
+    .bodystyle {
+        width: 69%;
+        padding: 5px;
+        display: inline-block;
+    }
+    .productBox {
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: clamp(0.3rem, 1.1vw, 0.4rem);
+        margin: 4px;
+        width: 32%;
+        height: 18%;
+        display: inline-block;
+    }
+
+    .shoppingcartcell {
+        position: relative;
+        min-height: 1px;
+        font-size: clamp(1rem, 1.6vw, 2.2rem);
+    }
+ 
+    #authcontainer {
+        position: relative; 
+    }
+    .layout-gt-sm-row {
+        display: flex;
+    }
+    #shoppingGrid {
+        overflow: auto;
+        width: 65vw
+    }
+}
+
+@media screen and (max-width: 992px) {
+    html {
+        font-size: 13px;
+    }
+    #profilemenu {
+        transform: translateY(-5px); 
+        right:-50px;
+    }
+ 
+    #containerm > #sidebarMenu {
+        transform: translateX(-250px);
+        position: absolute;
+        width: 22%;
+    }  
+    #openSidebarMenuIcn {
+        display: block;
+    }
+ 
+    .leftmenu {
+        display: none;
+        position: absolute;
+        top: 4.142rem;
+    }
+    .rightsection {
+        width: 100%;
+    }
+    .bodystyle {
+        width: 30%;
+        padding: 5px;
+        display: table-cell;
+    }
+    .productBox {
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: clamp(0.3rem, 1.1vw, 0.4rem);
+        margin: 4px;
+        width: 31%;
+        height: 18%;
+        display: inline-block;
+    }
+
+    .shoppingcartcell {
+        position: relative;
+        min-height: 1px;
+        font-size: clamp(1rem, 1.6vw, 2.2rem);
+    }
+
+    input[id='openSidebarMenu'][type=checkbox]:checked ~ .sidebarIconToggle {
+        top: 4.6rem;
+        left: 18.5vw;
+    }
+    .layout-gt-sm-row {
+        display: flex;
+    }
+    #shoppingGrid {
+        overflow: auto;
+        width: 95vw
+    }
+    #logocontainer {
+        margin-left: 1.42rem;
+        padding-left: 1px;
+        padding-right: 1px;
+        width:auto;
+    }
+
+    #searchboxcontainer {
+        padding-left: 1px;
+        padding-right: 1px;
+    }
+
+    #authcontainer {
+        text-align: right;
+        padding-left: 1px;
+        padding-right: 1px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    html {
+        font-size: 13px;
+    }
+    #profilemenu {
+        transform: translateY(-5px);
+    }
+
+    #containerm > #sidebarMenu {
+        transform: translateX(-250px);
+        width: 25%;
+    }
+
+    #openSidebarMenuIcn {
+        display: block;
+    }
+
+    .leftmenu {
+        display: none;
+        position: absolute;
+        top: 4.14rem;
+    }
+
+    .rightsection {
+        width: 100%;
+    }
+
+    .bodystyle {
+        width: 30%;
+        padding: 5px;
+        display: table-cell;
+    }
+
+    .productBox {
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: clamp(0.3rem, 1.1vw, 0.4rem);
+        margin: 4px;
+        width: 47%;
+        height: 18%;
+        display: inline-block;
+    }
+
+    .shoppingcartcell {
+        position: relative;
+        min-height: 1px;
+        font-size: clamp(1rem, 1.6vw, 2.2rem);
+    }
+
+    input[id='openSidebarMenu'][type=checkbox]:checked ~ .sidebarIconToggle {
+        top: 8.4rem;
+        left: 21vw;
+    }
+
+    #authcontainer {
+        position: absolute;
+        top: 0.85rem;
+        right: 1rem;
+    }
+
+    #searchboxcontainer {
+        margin-top: 4px;
+        margin-bottom: 4px;
+    }
+
+    .topsidebarIconToggle {
+        position: absolute;
+        max-width: 200px;
+        top: -6px;
+        right: 0px;
+        width: 30vw;
+    }
+
+    .layout-gt-sm-row {
+        display: flex;
+    }
+
+    #shoppingGrid {
+        overflow: auto;
+        width: 135vw
+    }
+
+    #logocontainer {
+        margin-left: 9px;
+        padding-left: 1px;
+        padding-right: 1px;
+        width:94%;
+    }
+
+    #searchboxcontainer {
+        padding-left: 1px;
+        padding-right: 1px;
+    }
+
+    #authcontainer {
+        text-align: right;
+        padding-left: 1px;
+        padding-right: 1px;
+    }
+
+    .modal-dialog {
+        max-width: 75%;
+        margin: 1.75rem auto;
+    }
+}
+ 
+
+@media screen and (max-width: 600px) {
+    html {
+        font-size: 13px;
+    } 
+    #profilemenu {
+        transform: translateY(-5px);        
+    }
+ 
+    #containerm > #sidebarMenu {
+        transform: translateX(-250px);
+        width: 25%;
+    } 
+    #openSidebarMenuIcn {
+        display: block;
+    }
+
+    .leftmenu {
+        display: none;
+        position: absolute;
+        top: 4.14rem;
+    }
+    .rightsection {
+        width: 100%;
+    }
+    .bodystyle {
+        width: 30%;
+        padding: 5px;
+        display: table-cell;
+    }
+    .productBox {
+        border: 1px solid #333;
+        border-radius: 5px;
+        padding: clamp(0.3rem, 1.1vw, 0.4rem);
+        margin: 4px;
+        width: 47%;
+        height: 18%;
+        display: inline-block;
+    }
+    .shoppingcartcell {
+        position: relative;
+        min-height: 1px;
+        font-size: clamp(1rem, 1.6vw, 2.2rem);
+    }
+    input[id='openSidebarMenu'][type=checkbox]:checked ~ .sidebarIconToggle {
+        top: 8.4rem;
+        left: 20vw;
+    }
+ 
+    #authcontainer {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+    }
+    #searchboxcontainer{
+        margin-top:4px;
+        margin-bottom:4px;
+    }
+    .topsidebarIconToggle {
+        max-width: 200px;
+        top: 0px;
+        text-align: right;
+        position: absolute;
+        width:40vw
+    }
+    .layout-gt-sm-row {
+        display: flex;
+    }
+    #shoppingGrid {
+        overflow: auto;
+        width: 175vw
+    }
+    .modal-dialog {
+        max-width: 80%;
+        margin: 1.75rem auto;
+    }
+    .row > * {
+        width:40%;
+    }
+}
+ 
+    #sidebarMenu {
+        height: 100%;
+        position: relative;
+        z-index: 83;
+        left: 0;
+        width: 15%;
+        float: left;
+        transition: transform 250ms ease-in-out;
+        background-color: #0dcaf0;
+    }
+
+    .sidebarMenuInner {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .sidebarMenuInner li {
+        list-style: none;
+        color: #fff;
+        font-weight: bold;
+        padding: 1.42rem;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .sidebarMenuInner li span {
+        display: block;
+        color: rgba(255, 255, 255, 0.50);
+    }
+
+    .sidebarMenuInner li a {
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    input[type=checkbox] {
+        transition: all 0.3s;
+        box-sizing: border-box;
+        display: none;
+    }
+
+#RememberMe {
+    display: block;
+    margin:0px;
+    position:relative;
+}
+
+.sidebarIconToggle {
+    transition: all 0.3s;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: absolute;
+    z-index: 99;
+    height: 100%;
+    width: 100%;
+    top: 1.57rem;
+    left: 1.07rem;
+    height: 1.57rem;
+    width: 1.57rem;
+}
+
+
+    .spinner {
+        transition: all 0.3s;
+        box-sizing: border-box;
+        position: absolute;
+        height: 3px;
+        width: 100%;
+        background-color: #fff;
+    }
+
+    .horizontal {
+        transition: all 0.3s;
+        box-sizing: border-box;
+        position: relative;
+        float: left;
+        margin-top: 3px;
+    }
+
+    .diagonal.part-1 {
+        position: relative;
+        transition: all 0.3s;
+        box-sizing: border-box;
+        float: left;
+        margin-top: 3px;
+    }
+
+    .diagonal.part-2 {
+        position: relative;
+        transition: all 0.3s;
+        box-sizing: border-box;
+        float: left;
+        margin-top: 3px;
+    }
+
+    .errorpage {
+        text-align: center;
+        color: red;
+        margin-top: 3.57rem;
+        font-size: 1.57rem;
+    }
+
+    .productdetail {
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .rememberme {
+        position: relative;
+        margin-left: 0px;
+    }
+
+    .labelshoppingcart {
+        margin-top: 6px;
+        padding-left: 0px;
+    }
+
+    input[id='openSidebarMenu'][type=checkbox]:checked ~ .sidebarIconToggle > .horizontal {
+        transition: all 0.3s;
+        box-sizing: border-box;
+        opacity: 0;
+    }
+
+    input[id='openSidebarMenu'][type=checkbox]:checked ~ .sidebarIconToggle > .diagonal.part-1 {
+        transition: all 0.3s;
+        box-sizing: border-box;
+        transform: rotate(135deg);
+        margin-top: 8px;
+        z-index: 120;
+    }
+
+    input[id='openSidebarMenu'][type=checkbox]:checked ~ .sidebarIconToggle > .diagonal.part-2 {
+        transition: all 0.3s;
+        box-sizing: border-box;
+        transform: rotate(-135deg);
+        margin-top: -9px;
+        z-index: 120;
+    }
+
+    input[id='openSidebarMenu'][type="checkbox"]:checked ~ #containerm > #sidebarMenu {
+        transform: translateX(0px);
+        position: relative;
+    }
+
+
+
+
+.topnavsearch {
+    overflow: hidden;
+    background-color: #e9e9e9;
+}
+
+.topnavsearch a {
+    float: left;
+    display: block;
+    color: black;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 1.21rem;
+}
+
+.topnavsearch a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.topnavsearch a.active {
+    background-color: #2196F3;
+    color: white;
+}
+
+.topnavsearch .search-container {
+      
+}
+
+.topnavsearch input[type=text] {
+    padding: 6px;
+    margin-top: 0px;
+    font-size: 1.21rem;
+    border: none;
+}
+
+.topnavsearch .search-container button {
+    float: right;
+    height: 3em;
+    width: 10%;
+    background: #0dcaf0;       
+    border: double;
+    cursor: pointer;
+}
+
+.topnavsearch .search-container button:hover {
+    background: #ccc;
+}
+
+.productsearchmenu {
+    position: absolute;
+    top: 3.07rem;
+    right: 2.85rem;
+    z-index: 100;
+    color: red;
+    width: 93%;
+    height: 10em
+}
+
+.container1{
+    width:100%;
+    padding-top:19px;
+}
+.adminpb-3 {
+    padding-bottom: 1rem !important;
+    margin: 1% 5% 5% 5%;
+}
+
+.adminNavItem {
+    color: white !important;
+    font-weight: bold;
+}
+
+    .adminNavItem li {
+        color: white !important;
+        font-weight: bold;
+    }
+
+        .adminNavItem li a {
+            color: white !important;
+            font-weight: bold;
+        }

@@ -1,0 +1,200 @@
+﻿@using EShopModels
+@using EShopModels.Services
+@using System.Threading.Tasks
+@model IEnumerable<ProductViewModel>
+@{
+    ViewBag.Title = "Products"; 
+}
+@inject IProductCategoryService _productCategoryService;
+ 
+<h5>@ViewData["Title"]</h5> 
+<div asp-validation-summary="All" class="text-danger"></div>
+<div ng-controller="uigridCtrl">
+
+    <div class="form-horizontal">
+        <hr />
+        <div style="margin-bottom:9px;" class="row form-group">
+            <div class="col-md-6">
+                @Html.Label("Category Name", "Category Name", htmlAttributes: new { @class = "control-label", @for = "ProductSubCategoryID" })
+                @Html.DropDownList("ProductSubCategoryID",(List<SelectListItem>)ViewData["ProductSubCategoryID"], htmlAttributes: new { @class = "form-control inputsearch", @ng_model = "subcategoryId", placeholder = "SubCategory Name" })
+            </div>
+            <div class="col-md-6">
+                @Html.Label("Product Name", "Product Name", htmlAttributes: new { @class = "control-label", @for = "Name" })
+                @Html.TextBox("Name", "", htmlAttributes: new { @class = "form-control inputsearch", @ng_model = "productName" })
+            </div>
+        </div>
+
+        <div style="margin-bottom:9px;" class="row form-group">
+            <div class="col-md-6">
+                <label class="control-label">Item Code</label>
+                @Html.TextBox("ItemCode", null, new { @class = "form-control inputsearch", @ng_model = "itemCode", placeholder = "Item Code" })
+            </div>
+            <div class="col-md-6" style="text-align:right;">
+                <input type="button" value="Search" ng-click="searchProduct()" class="btn btn-default btn-info" />
+                <a class="btn btn-default btn-info" asp-action="ProductCreate">Create New</a>
+            </div>
+        </div>
+    </div>
+
+    <div ui-grid="gridOptions" ui-grid-resize-columns ui-grid-pagination ui-grid-auto-resize ui-grid-selection ui-grid-exporter id="prodgrid" class="myGrid"></div>
+</div>
+ 
+<script type="text/javascript">
+ 
+    myapp.controller("uigridCtrl",['$scope','$http','uiGridConstants', function ($scope,$http,uiGridConstants) {
+
+    var paginationOptions = {
+      pageNumber: 1,
+      pageSize: 25,
+      sort: null,
+      totalItems:0
+    };
+
+        $scope.gridOptions = {
+            enableFiltering: true,
+            enableSorting: true,
+            paginationPageSizes: [25, 50, 75],
+            paginationPageSize: 25,
+            rowHeight: '100px',
+            useExternalPagination: true,
+            columnDefs: [
+                { field: 'name', name: 'Product Name', width: '35%' },
+                { field: 'itemCode', width: '20%' },
+                { field: 'barCode', width: '20%' },
+                {
+                    field: 'productImage', name: 'Product Image', width: '15%', exporterSuppressExport: true,
+                    enableFiltering: false,
+                    enableSorting: false,
+                    cellTemplate: '<image src="{{row.entity.image}}"></image>'
+                },
+                {
+                    field: ' ',
+                    width: '10%',
+                    exporterSuppressExport: true,
+                    enableFiltering: false,
+                    enableSorting: false,
+                    cellTemplate: '<div class="ui-grid-cell">&nbsp;<a ng-if="row.entity.isDeleted==false" href="/Admin/Products/ProductEdit/{{row.entity.enID}}">'+
+                        '<i class="glyphicon glyphicon-edit colorspringgreen" title="Edit"></i>&nbsp;&nbsp;</a>'+
+                        '<a href="/Admin/Products/ProductDetails/{{row.entity.enID}}"><i class="glyphicon glyphicon-eye-open" title="Details"></i>&nbsp;&nbsp;</a>'+
+                        '<a href="/Admin/Products/ProductDelete/{{row.entity.enID}}">' +
+                        '<i ng-if="row.entity.isDeleted==false" class="glyphicon glyphicon-trash colorred" title="Delete"></i>' +
+                        '<i ng-if="row.entity.isDeleted==true" class="glyphicon glyphicon-open colorspringgreen" title="Delete"></i>&nbsp;&nbsp;' +
+                        '</a>'+
+                        '<a href="/Admin/Products/ProductInventory/{{row.entity.enID}}">' + 
+                        '<i class="glyphicon glyphicon-list-alt colorspringgreen" title="Quantity"></i>&nbsp;&nbsp;' +
+                        '</a></div>'
+                }
+            ],
+            onRegisterApi: function (gridApi) {
+                $scope.grid1Api = gridApi;
+                gridApi.pagination.on.paginationChanged($scope, function (newPage, pageSize) {
+                paginationOptions.pageNumber = newPage;
+                paginationOptions.pageSize = pageSize;                
+                getPage();
+              });
+            },
+            enableRowSelection: true,
+            enableGridMenu: true,
+            enableSelectAll: true,
+            exporterMenuPdf: true,
+            exporterMenuExcel: false,
+            exporterCsvFilename: 'Products.csv',
+            exporterPdfDefaultStyle: {
+                fontSize: 9
+            },
+            exporterPdfTableStyle: {
+                margin: [30, 30, 30, 30]
+            },
+            exporterPdfTableHeaderStyle: {
+                fontSize: 10,
+                bold: true,
+                italics: true,
+                color: 'red'
+            },
+            exporterPdfHeader: {
+                text: "Products",
+                style: 'headerStyle'
+            },
+            exporterPdfFooter: function (currentPage, pageCount) {
+                return {
+                    text: currentPage.toString() + ' of ' + pageCount.toString(),
+                    style: 'footerStyle'
+                };
+            },
+            exporterPdfCustomFormatter: function (docDefinition) {
+                docDefinition.styles.headerStyle = {
+                    fontSize: 22,
+                    bold: true
+                };
+                docDefinition.styles.footerStyle = {
+                    fontSize: 10,
+                    bold: true
+                };
+                return docDefinition;
+            },
+            exporterPdfOrientation: 'portrait',
+            exporterPdfPageSize: 'LETTER',
+            exporterPdfMaxGridWidth: 500 
+        };
+         
+        var getPage = function() { 
+           
+            $http({
+                method: 'GET',
+                url: '@Url.Action("GetPagedProducts", "Products")',
+                params: {
+                    pageNo:parseInt(paginationOptions.pageNumber),
+                    pageSize:parseInt(paginationOptions.pageSize),
+                    subcategoryId:parseInt($scope.subcategoryId),
+                    productName: $scope.productName,
+                    itemCode:$scope.itemCode
+                }
+            }).then(function successCallback(response) {                 
+                $scope.gridOptions.totalItems = response.data.totalItems;
+                $scope.gridOptions.data = response.data.products;   
+            },function errorCallback(response) {
+                if(response.status == 500){
+                     $ctrl.alerts.push({ msg: response.data, type: 'danger' });
+                }
+                else{
+                     $ctrl.alerts.push({ msg: response.statusText, type: 'danger' });
+                }
+            });
+        };
+
+        $scope.searchProduct = function(){
+            paginationOptions.pageNumber=1;
+              $http({
+                method: 'GET',
+                url: '@Url.Action("GetPagedProducts", "Products")',
+                params: {
+                    pageNo:parseInt(paginationOptions.pageNumber),
+                    pageSize:parseInt(paginationOptions.pageSize),
+                    subcategoryId:parseInt($scope.subcategoryId),
+                    productName: $scope.productName,
+                    itemCode:$scope.itemCode
+                }
+            }).then(function successCallback(response) {
+                $scope.gridOptions.totalItems = response.data.totalItems;
+                $scope.gridOptions.data = response.data.products; 
+            },function errorCallback(response) {
+                 if(response.status == 500){
+                     $ctrl.alerts.push({ msg: response.data, type: 'danger' });
+                }
+                else{
+                     $ctrl.alerts.push({ msg: response.statusText, type: 'danger' });
+                }
+            });
+        }
+
+         getPage();     
+      
+    }]);
+   
+</script>
+
+
+
+ 
+
+ 

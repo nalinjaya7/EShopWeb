@@ -1,0 +1,4 @@
+﻿@model ProductsReportModel
+<iframe src="@Url.Action("ProductsPdfView", "Reports", new { FromDate = Model.FromDate, ToDate = Model.ToDate, ProductID = Model.ProductID })" width="100%" height="600px">
+    Your browser does not support iframes.
+</iframe> 

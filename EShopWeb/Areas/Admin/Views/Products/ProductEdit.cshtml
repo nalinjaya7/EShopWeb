@@ -1,0 +1,106 @@
+﻿@model ProductViewModel
+@using EShopWeb.Common;
+@{
+    ViewBag.Title = "Product Edit";
+}
+
+<h5></h5>  
+@{  
+    System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
+    };
+}
+ 
+<div ng-controller="inventorycontroller" class="row">
+    <div class="col-md-7">
+        <form asp-action="ProductEdit" asp-controller="Products" asp-route-id="@Model.EnID" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-horizontal">
+                <input asp-for="RowVersion" type="hidden" class="form-control" /> 
+
+                <div class="form-group">
+                    @Html.Label("Category Name", "Category Name", htmlAttributes: new { @class = "control-label", @for = "ProductSubCategoryID" })
+                    @Html.DropDownListFor(model => model.ProductSubCategoryID, (List<SelectListItem>)ViewData["ProductSubCategoryID"], htmlAttributes: new { @class = "form-control", placeholder = "SubCategory Name" })
+                    @Html.ValidationMessageFor(model => model.ProductSubCategoryID, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div> 
+
+                <div class="form-group">
+                    <label asp-for="ReOrderLevel" class="control-label"></label>
+                    <input asp-for="ReOrderLevel" class="form-control" />
+                    <span asp-validation-for="ReOrderLevel" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-check">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="TaxInclude" /> @Html.DisplayNameFor(model => model.TaxInclude)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="TaxRate" class="control-label"></label>
+                    <input asp-for="TaxRate" class="form-control" />
+                    <span asp-validation-for="TaxRate" class="text-danger"></span>
+                </div> 
+
+                <div class="form-group">
+                    <label asp-for="ProductImage" class="control-label"></label>
+                    <input asp-for="ProductImage" type="file" class="form-control" />
+                    <span asp-validation-for="ProductImage" class="text-danger"></span>
+                </div>
+ 
+                <div class="clearfix">&nbsp;</div>
+ 
+                <div class="form-group"> 
+                    <input type="submit" value="Save" class="btn btn-default btn-info" /> 
+                    <a asp-action="ProductList" class="btn btn-default btn-info">Back To Products</a>
+                </div>
+
+            </div>
+          </form>
+    </div>
+
+
+    <div class="col-md-5">
+        <label asp-for="BarCode" class="control-label"></label>
+        <label asp-for="BarCode" class="control-label">@Model.BarCode</label>
+        <div class="clearfix"></div>
+        <label asp-for="ItemCode" class="control-label"></label>
+        <label asp-for="ItemCode" class="control-label">@Model.ItemCode</label>
+        <div class="clearfix"></div>
+        <div class="clearfix"></div>
+        <image width="100" height="100" src="@Model.Image"></image>
+    </div>
+
+ 
+</div>
+ 
+<script type="text/javascript">
+ 
+    
+    myapp.controller("inventorycontroller",  ['$scope','$log', '$http','$uibModal', function ($scope, $log,$http,$uibModal) {
+
+ 
+        $scope.unitChart;
+        $scope.inventoryID = 0;
+        $scope.updateindex = null;
+        $scope.reservedQuantity = 0;
+
+       
+    }]);
+     
+
+</script> 
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_AdminValidationScriptsPartial");
+    }
+}

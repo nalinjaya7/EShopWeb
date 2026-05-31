@@ -1,0 +1,9 @@
+﻿
+@{
+    int SubcategoryID = Convert.ToInt32(ViewData["SubCategoryID"]);
+    int pageSize = Convert.ToInt32(ViewData["pageSize"]);
+    int pageIndex = Convert.ToInt32(ViewData["pageIndex"]); 
+  
+}
+<vc:products-by-sub-category page-size="@pageSize" page-index="@pageIndex" sub-category-id="@SubcategoryID"></vc:products-by-sub-category>
+ 

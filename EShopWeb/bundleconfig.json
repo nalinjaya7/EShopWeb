@@ -1,0 +1,28 @@
+[
+  {
+    "outputFileName": "wwwroot/lib/Layoutbundle.js",
+    "inputFiles": [
+      "wwwroot/lib/angular.js/angular.js",
+      "wwwroot/lib/angular-ui-grid/ui-grid.js",
+      "wwwroot/lib/angular-animate/angular-animate.js",
+      "wwwroot/lib/angular-route/angular-route.js",
+      "wwwroot/lib/angular-ui-bootstrap/ui-bootstrap.js",
+      "wwwroot/lib/angular-ui-bootstrap/ui-bootstrap-tpls.js",
+      "wwwroot/lib/pdfmake/pdfmake.js",
+      "wwwroot/lib/pdfmake/vfs_fonts.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/lib/angular.js/Layoutbundle.min.js",
+    "inputFiles": [
+      "wwwroot/lib/angular.js/angular.min.js",
+      "wwwroot/lib/angular-animate/angular-animate.min.js",
+      "wwwroot/lib/angular-route/angular-route.min.js",
+      "wwwroot/lib/angular-ui-bootstrap/ui-bootstrap.min.js",
+      "wwwroot/lib/angular-ui-bootstrap/ui-bootstrap-tpls.min.js",
+      "wwwroot/lib/angular-ui-grid/ui-grid.min.js",
+      "wwwroot/lib/pdfmake/pdfmake.min.js",
+      "wwwroot/lib/pdfmake/vfs_fonts.min.js"
+    ]
+  } 
+]

@@ -1,0 +1,171 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+@inject IConfiguration config
+@model SearchProductsView
+@{  
+    string GetAntiXsrfRequestToken()
+    {
+        return Xsrf.GetAndStoreTokens(Context).RequestToken; 
+    }
+} 
+
+@if (Model.SearchText != "")
+{
+    <div> <strong>@Model.Products.Count() Results Found</strong> </div>
+} 
+
+<div style="margin-top:12px;" ng-controller="myCtrl">
+    <div ng-repeat="product in products" class="productBox" align="center">
+        <div class="text-nowrap overflow-hidden shoppingcartcell" title="{{product.Name}}">
+            <a href="/Products/Details/{{product.EnID}}">{{product.Name}}</a>
+        </div>
+        <img ng-src="{{product.Image}}" title="{{product.Name}}" class="responsiveimages" />
+        <div class="shoppingcartcell">
+            <div class="text-green" ng-if="product.IsInventoryAvailable">In Stock</div>
+            <div class="text-danger" ng-if="!product.IsInventoryAvailable">Out Of Stock</div>
+            <div class="text-green">{{product.IsInventoryAvailable ? 'Price ' + (product.SellingPrice | currency) : '&nbsp;'}}</div>
+        </div>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <input type="button" id="filterButton" ng-click='open(product)' name="add_to_cart" class="btn btn-info addtocartbutton" value="Add to Cart" />
+        }
+    </div>
+</div>
+<script type="text/javascript">
+
+    myapp.controller('myCtrl', function ($scope,$locale,$uibModal,tmhDynamicLocale)
+    {
+        tmhDynamicLocale.set(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(config["CurrentCulture:UICulture"])));
+
+        $scope.id = 0;
+        $scope.product = null;
+        $scope.open = function (product) {
+            $scope.product = product;
+            var modalContent = $uibModal.open({
+                templateUrl: '/ShoppingCarts/AddToCart',
+                controller: 'ModalInstanceCtrl',
+                controllerAs: '$ctrl',
+                resolve: {
+                    product: function () {
+                        return $scope.product;
+                    }
+                }
+            }).result.then(function() { 
+            }).catch(function(reason) { 
+                if (reason === 'cancel') {
+                    console.log('Modal was cancelled.');
+                } else {
+                    console.error('Modal dismissed with reason:', reason);
+                }
+            });
+        }
+        $scope.products = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Products));
+
+    });
+
+    myapp.controller('ModalInstanceCtrl', function ($scope, $http, $uibModalInstance, product,tmhDynamicLocale) {
+        $scope.alerts = [];
+        var $ctrl = this;
+        $scope.productobj = product;
+        $scope.Quantity=0;
+           tmhDynamicLocale.set(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(config["CurrentCulture:UICulture"])));
+
+        $ctrl.ok = function () {
+            if ($scope.Quantity > 0 && $scope.productobj != null) {
+                $http({
+                    method: 'POST',
+                    url: '/ShoppingCarts/PostAddToCart/'+$scope.productobj.CurrentInventory.EnID,
+                    headers:{"RequestVerificationToken":"@GetAntiXsrfRequestToken()"},
+                    data: {
+                        "Quantity": $scope.Quantity,
+                        "InventoryID":0
+                    }
+                }).then(function successCallback(response) {
+                    $scope.alerts.push({ msg: response.data, type: 'success' });
+                    $uibModalInstance.close('ok');
+                }, function errorCallback(response) {
+                    if(response.status == 500){
+                         $scope.alerts.push({ msg: response.data, type: 'danger' });
+                    }
+                    else{
+                         $scope.alerts.push({ msg: "Internal Server Error", type: 'danger' });
+                    }
+                });
+            }
+            else {
+                $scope.alerts.push({ msg: 'Please enter quantity', type: 'danger' });
+            }
+        };
+
+        $ctrl.cancel = function () {
+            $uibModalInstance.dismiss('cancel');
+        };
+
+        $scope.closeAlert = function (index) {
+            $scope.alerts.splice(index, 1);
+        };
+
+    });
+</script>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+<a asp-action="Search"
+   asp-controller="Home"
+   asp-route-autocompleteField="@Model.SearchText"
+   asp-route-pageIndex="0"
+   class="btn btn-default btn-info paginationfont @prevDisabled">
+    First
+</a>
+<a asp-action="Search"
+   asp-controller="Home"
+   asp-route-autocompleteField="@Model.SearchText"
+   asp-route-pageIndex="@(Model.PageIndex - 1)"
+   class="btn btn-default btn-info paginationfont @prevDisabled">
+    Previous
+</a>
+@{
+    if (Model.Pages > 5)
+    {
+        for (int i = (Model.PageIndex - 2); i < (Model.PageIndex + 3); i++)
+        {
+            <a asp-action="Search"
+               asp-controller="Home"
+               asp-route-autocompleteField="@Model.SearchText"
+               asp-route-pageIndex="@(i)"
+               class="btn btn-default btn-info paginationfont">
+                @(i + 1)
+            </a>
+        }
+    }
+    else
+    {
+        for (int i = 0; i <= Model.Pages; i++)
+        {
+            <a asp-action="Search"
+               asp-controller="Home"
+               asp-route-autocompleteField="@Model.SearchText"
+               asp-route-pageIndex="@(i)"
+               class="btn btn-default btn-info paginationfont">
+                @(i + 1)
+            </a>
+        }
+    }
+}
+
+<a asp-action="Search"
+   asp-controller="Home"
+   asp-route-autocompleteField="@Model.SearchText"
+   asp-route-pageIndex="@(Model.PageIndex + 1)"
+   class="btn btn-default btn-info paginationfont @nextDisabled">
+    Next
+</a>
+<a asp-action="Search"
+   asp-controller="Home"
+   asp-route-autocompleteField="@Model.SearchText"
+   asp-route-pageIndex="@(Model.Pages)"
+   class="btn btn-default btn-info paginationfont @nextDisabled">
+    Last
+</a>
+

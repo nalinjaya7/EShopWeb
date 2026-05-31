@@ -1,0 +1,83 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+<style type="text/css">
+
+    input[id='openleftSidebarMenu'][type="checkbox"]:checked ~ #profilemenu 
+    {
+        position: absolute;
+        right: 0px;
+        top: 19px;
+        display: block; 
+        transform: translateY(12px); 
+    }
+
+    input[id='openleftSidebarMenu'][type="checkbox"]:checked ~ #profilemenu > ul
+    {   
+        position:relative;
+        display:flex;
+        flex-direction:column;
+        margin: 0;       
+        color: #212529;
+        list-style: none;
+        background-clip: padding-box;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 0.25rem;
+        background-color: #0dcaf0;
+    }
+
+    input[id='openleftSidebarMenu'][type="checkbox"]:checked ~ #profilemenu > ul > li 
+    {
+        padding: 5px;
+        display: block;
+        background-color: #0dcaf0;
+        border-color: #0dcaf0;
+        padding: 0.25rem !important;
+        margin: 0.15rem !important;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        font-weight: bold;
+        padding: 20px;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+ 
+    
+</style>
+    
+        @if (User.Identity.IsAuthenticated)
+        { 
+            <input type="checkbox" id="openleftSidebarMenu" />           
+            <label for="openleftSidebarMenu" class="topsidebarIconToggle" id="openleftSidebarMenuIcn">
+                Hello, @User.Identity.Name! <span class="glyphicon glyphicon-chevron-down"></span>
+            </label> 
+            <div id="profilemenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-action="ShoppingCart" asp-controller="ShoppingCarts" title="shoppingcart">
+                            View Cart
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-action="Logoff" asp-controller="EShopUsers" asp-route-returnUrl="@Url.Action("Logoff", "EShopUsers", new { area = "" })">
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <input type="checkbox" id="openleftSidebarMenu" />
+            <label for="openleftSidebarMenu" class="topsidebarIconToggle" id="openleftSidebarMenuIcn">
+                <span class="glyphicon glyphicon-option-vertical"></span>
+            </label>
+            <div id="profilemenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="EShopUsers" asp-action="Register">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="EShopUsers" asp-action="LoginUser">Login</a>
+                    </li>
+                </ul>
+            </div>
+        }  

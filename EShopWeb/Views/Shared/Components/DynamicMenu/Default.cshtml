@@ -1,0 +1,24 @@
+﻿@using EShopModels;
+@model List<ProductCategoryViewModel>
+ 
+ <ul class="sidebarMenuInner"> 
+  <div class="accordion-mainmenu"> 
+     @foreach (ProductCategoryViewModel cat in Model)
+    {
+        @if (cat.ProductSubCategories.Count > 0)
+        {
+            <a class="btn btn-info left-dropdown-mainmenu" href="#cat@(cat.EnID)" role="button" aria-expanded="true" aria-controls="catw">
+               @cat.Name
+            </a>
+            <div id="cat@(cat.EnID)" class="left-dropdown-menu collapse" style="display:block;">
+                @foreach (ProductSubCategoryViewModel subcat in cat.ProductSubCategories)
+                {
+                  <li class="btn-info m-1 p-1 shadow-sm">
+                      <a class="homemenuItem" asp-area="" asp-route-name="@subcat.Name" asp-route-pageIndex="0" asp-route-id="@subcat.EnID" asp-controller="ProductSubCategories" asp-action="GetSubCategoryWithProduct">@subcat.Name</a>
+                  </li>
+                }            
+            </div>
+        } 
+    }
+  </div> 
+ </ul>  

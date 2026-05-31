@@ -1,0 +1,13 @@
+﻿@{
+    ViewBag.Title = "Users Report";
+}
+<div class="row">
+    @Html.Label("Users Report", "Users Report", htmlAttributes: new { @class = "Headingclass" })
+</div>
+<iframe src="@Url.Action("ViewUserPdf", "Reports")"
+        width="100%"
+        height="600px"
+        style="border: none;">
+    Your browser does not support iframes.
+</iframe>
+@* <embed src="" *@ 

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="ShoppingCartDataSourcejwt">
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=LAPTOP-2S6FKCS9\SQLEXPRESS2019;Initial Catalog=EShopUpwork</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>28e1bf41-d42e-4dae-a043-7893865405e0</DataSourceID>
+</RptDataSource>

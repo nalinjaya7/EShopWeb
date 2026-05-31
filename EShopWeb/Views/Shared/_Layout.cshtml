@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html ng-app="salesApp" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+    <meta name="description" content="EShop"> 
+    <meta name="keywords" content="EShop">
+    <title>@ViewData["Title"] - EShop</title>
+    <environment include="Development"> 
+        <link rel="stylesheet" type="text/css" href="~/lib/bootstrap/dist/css/bootstrap.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/lib/angularjs-datepicker/angular-datepicker.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/lib/angular-ui-grid/ui-grid.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/lib/angular-ui-bootstrap/ui-bootstrap-csp.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/css/bootstrap.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/css/glyphiconIcons.css" asp-append-version="true" />
+    </environment>
+    <environment include="Production">        
+        <link rel="stylesheet" type="text/css" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/lib/angularjs-datepicker/angular-datepicker.min.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/lib/angular-ui-grid/ui-grid.min.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/lib/angular-ui-bootstrap/ui-bootstrap-csp.min.css" asp-append-version="true" />
+        <link rel="stylesheet" type="text/css" href="~/css/bootstrap.min.css" asp-append-version="true" /> 
+        <link rel="stylesheet" type="text/css" href="~/css/glyphiconIcons.min.css" asp-append-version="true" /> 
+    </environment>
+    @{
+        await Html.RenderPartialAsync("_AngularGridUIScriptPartial");
+    }
+    <link rel="stylesheet" href="~/lib/angular-material/angular-material.min.css" />
+    <script type="text/javascript">
+         
+        var myapp = angular.module("salesApp", ["ngMaterial","ngMessages","tmh.dynamicLocale","ui.bootstrap", "ui.grid", "ui.grid.pagination", "ui.grid.edit", "ui.grid.rowEdit", "ui.grid.exporter", "720kb.datepicker", "ui.grid.selection", "ui.grid.exporter"])
+        .config(['$httpProvider', function ($httpProvider) {
+            $httpProvider.interceptors.push('httpInterceptor');
+        }])
+        .factory('httpInterceptor', ['$q', '$rootScope', function ($q, $rootScope) {
+            $rootScope.progressvar = false;
+
+            $rootScope.$on('http.request', () => {
+                $rootScope.progressvar = true;
+            });
+
+            $rootScope.$on('http.response', () => {
+                $rootScope.progressvar = false;
+            });
+            let requestCount = 0;
+            return {
+                request: function (config) {
+                    requestCount++;
+                    $rootScope.$broadcast('http.request');
+                    return config;
+                },
+                response: function (response) {
+                    requestCount--;
+                    if (requestCount === 0) {
+                        $rootScope.$broadcast('http.response');
+                    }
+                    return response;
+                },
+                responseError: function (rejection) {
+                    requestCount--;
+                    if (requestCount === 0) {
+                        $rootScope.$broadcast('http.response');
+                    }
+                    return $q.reject(rejection);
+                },
+                isPending: function () {
+                    return requestCount > 0;
+                }
+            };
+        }]);
+    </script>
+    <link rel="stylesheet" type="text/css" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EshopWeb.styles.css" asp-append-version="true" />
+ 
+</head>
+<body> 
+    <input type="checkbox" class="openSidebarMenu" id="openSidebarMenu">
+    <label for="openSidebarMenu" class="sidebarIconToggle" id="openSidebarMenuIcn">
+        <div class="spinner diagonal part-1"></div>
+        <div class="spinner horizontal"></div>
+        <div class="spinner diagonal part-2"></div>
+    </label>
+    <header>  
+        <div id="navbartop" class="navbar nav=bar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow btn-info">
+           <div class="container-fluid">                                  
+                <div id="logocontainer" class="topnav col-xl-2 col-lg-4 col-md-4 col-sm-4 col-xs-11">
+                    <a href="/Home/Index"> 
+                        <svg height="42" width="270" xmlns="http://www.w3.org/2000/svg">
+                            <image alt="Shopping Cart Icon" x="0" y="0" width="40" height="33" xlink:href="/images/companylogo.svg"></image>
+                            <text x="41" y="30" fill="white" font-weight="900" font-style="italic" font-size="30">ONLINE<tspan fill="none" stroke="pink">SHOP</tspan></text>
+                        </svg>
+                    </a> 
+                </div>
+                <div class="col-xl-6 col-lg-5 col-md-4 col-sm-4 col-xs-12" id="searchboxcontainer">
+                    @await Component.InvokeAsync("SearchBox")
+                </div>
+                <div class="col-xl-2 col-lg-2 col-md-2 col-sm-2" id="authcontainer">
+                    <partial name="_LoginPartial" />
+                </div>                                                
+           </div>             
+        </div> 
+    </header>
+ 
+    <div id="containerm" class="container-fluid">
+        <div id="sidebarMenu">          
+            @await Component.InvokeAsync("DynamicMenu")          
+        </div>   
+        <main role="main" class="bodystyle pb-3">
+            <div ng-if="progressvar" class="loading-indicator">
+                <img src="~/images/progress.gif" />
+            </div>
+            @RenderBody()
+        </main>
+        <div class="rightsection">
+            Advertise here
+        </div>
+    </div>  
+    <footer class="border-top footer text-muted">
+        <div class="container-fluid">
+            &copy; 2026 - EShop Application
+        </div>
+    </footer> 
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script> 
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> 
+    <script src="~/js/dynamicMenu.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+ 
+</body>
+</html>
