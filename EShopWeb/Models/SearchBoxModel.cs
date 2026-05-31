@@ -23,7 +23,7 @@ namespace EShopWeb.Models
         [Required]
         public SearchBoxType Type { get; set; }
         [Required]
-        public Price Price { get; set; }
+        public Price? Price { get; set; }
         [NotMapped]
         public string EnID {
             get

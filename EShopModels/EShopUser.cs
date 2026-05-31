@@ -57,8 +57,6 @@ namespace EShopModels
             }
         }
 
-        public virtual Roles RoleName { get; set; }
-
-        
+        public virtual Roles RoleName { get; set; }        
     }
 }

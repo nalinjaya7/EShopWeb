@@ -1,5 +1,4 @@
-﻿using EShopWeb.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace EShopWeb.Areas.Admin.Controllers
 {

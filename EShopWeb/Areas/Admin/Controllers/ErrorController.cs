@@ -28,6 +28,5 @@ namespace EShopWeb.Areas.Admin.Controllers
         {
             return View();
         }
-    }
- 
+    } 
 }

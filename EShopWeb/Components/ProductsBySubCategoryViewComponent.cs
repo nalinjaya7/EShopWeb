@@ -3,7 +3,6 @@ using EShopModels.Services;
 using EShopWeb.Common;
 using EShopWeb.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Text.RegularExpressions;
 
 namespace EShopWeb.Components
 {
@@ -25,10 +24,8 @@ namespace EShopWeb.Components
             Tuple<object, int> productSubCategory = (Tuple<object, int>)await _subCategoryService.GetSubCategoryByIDAsync(SubCategoryID, pageSize, PageIndex);
             model.Name = ((ProductSubCategory)productSubCategory.Item1).Name;
             model.Products = new List<ProductViewModel>();
-
-                model.ProductCategory = new ProductCategoryViewModel(SubCategoryID, ((ProductSubCategory)productSubCategory.Item1).ProductCategory.Name, new byte[0], _cryptoParams);
-            
- 
+            model.ProductCategory = new ProductCategoryViewModel(SubCategoryID, ((ProductSubCategory)productSubCategory.Item1).ProductCategory.Name, new byte[0], _cryptoParams);
+       
             foreach (Product item in ((ProductSubCategory)productSubCategory.Item1).Products)
             {
                 model.Products.Add(new ProductViewModel(item.ID, SubCategoryID, item.ProductCategoryID, item.Name, 0, false, 0, item.RowVersion, _cryptoParams)

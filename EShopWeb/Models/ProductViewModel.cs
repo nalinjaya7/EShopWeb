@@ -1,7 +1,5 @@
 ﻿using EShopWeb.Common;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-using Microsoft.AspNetCore.Mvc.Routing;
-using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Drawing;
@@ -58,10 +56,10 @@ namespace EShopWeb.Models
         public string Name { get; set; }        
         [StringLength(20)]
         [ValidateNever]
-        public string BarCode { get; set; }         
+        public string? BarCode { get; set; }         
         [StringLength(20)]
         [ValidateNever]
-        public string ItemCode { get; set; }
+        public string? ItemCode { get; set; }
         [Required]
         [Display(Name = "Re-Order Level")]
         public int ReOrderLevel { get; set; }
@@ -125,7 +123,7 @@ namespace EShopWeb.Models
         }
 
         [NotMapped]
-        public string ProductUrl
+        public string? ProductUrl
         {
             get;set;
         }
@@ -167,9 +165,9 @@ namespace EShopWeb.Models
             }
         }
         [ValidateNever]
-        public virtual ProductSubCategoryViewModel ProductSubCategory { get; set; }
+        public virtual ProductSubCategoryViewModel? ProductSubCategory { get; set; }
         [ValidateNever]
-        public virtual ProductCategoryViewModel ProductCategory { get; set; }
+        public virtual ProductCategoryViewModel? ProductCategory { get; set; }
         [ValidateNever]
         public virtual List<InventoryViewModel> Inventories { get; set; }
          
@@ -187,7 +185,21 @@ namespace EShopWeb.Models
                 }
             }
         }
-
+        [Display(Name = "Sub Category Name")]
+        public string ProductSubCategoryName
+        {
+            get
+            {
+                if (ProductSubCategory == null)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return ProductSubCategory.Name;
+                }
+            }
+        }
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {   
             if (ProductCategoryID == 0)

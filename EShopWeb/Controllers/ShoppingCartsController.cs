@@ -5,7 +5,6 @@ using EShopWeb.Common;
 using EShopWeb.Filters;
 using EShopWeb.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Net.Http;
 using System.Security.Claims;
 
 namespace EShopWeb.Controllers

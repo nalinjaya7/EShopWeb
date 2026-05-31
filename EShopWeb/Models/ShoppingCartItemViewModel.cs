@@ -1,9 +1,7 @@
-﻿using EShopModels;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using EShopWeb.Common;
+﻿using EShopWeb.Common;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EShopWeb.Models
 {
@@ -91,11 +89,11 @@ namespace EShopWeb.Models
             }
         }
         [ValidateNever]
-        public ProductViewModel Product { get; set; }
+        public ProductViewModel? Product { get; set; }
         [ValidateNever]
-        public UnitTypeViewModel UnitType { get; set; }
+        public UnitTypeViewModel? UnitType { get; set; }
         [ValidateNever]
-        public ShoppingCartViewModel ShoppingCart { get; set; }
+        public ShoppingCartViewModel? ShoppingCart { get; set; }
         
         
     }

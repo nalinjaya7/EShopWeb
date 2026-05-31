@@ -1,11 +1,9 @@
 ﻿using EShopModels;
 using EShopModels.Services;
-using EShopServices.Services;
 using EShopWeb.Common;
 using EShopWeb.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
-using System.Data;
 
 namespace EShopWeb.Controllers
 { 

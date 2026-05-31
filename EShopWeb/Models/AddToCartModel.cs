@@ -15,6 +15,6 @@ namespace EShopWeb.Models
         public int ProductID { get; set; } 
         public decimal Quantity { get; set; }
         [ValidateNever]
-        public ProductViewModel ProductViewModel { get; set; } 
+        public ProductViewModel? ProductViewModel { get; set; } 
     }
 }

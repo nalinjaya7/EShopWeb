@@ -88,14 +88,14 @@ namespace EShopWeb.Areas.Admin.Controllers
         }
 
         [CryptoValueProvider]
-        public async Task<ActionResult> UserActivate(int id)
+        public async Task<ActionResult> UserActivate(int? id)
         {
-            EShopUserViewModel EShopUser = new EShopUserViewModel(id, "", "", "", "", true, "", Roles.Admin, new byte[0], _cryptoParams);
+            EShopUserViewModel EShopUser = new EShopUserViewModel(id.Value, "", "", "", "", true, "", Roles.Admin, new byte[0], _cryptoParams);
             if (id == null)
             {
                 return new HttpStatusCodeWithBodyResult((int)HttpStatusCode.BadRequest, "User Error");
             }
-            var EShopUserObj = (EShopUser)await _EShopUserService.GetSingleAsync(id);
+            var EShopUserObj = (EShopUser)await _EShopUserService.GetSingleAsync(id.Value);
             if (EShopUserObj == null)
             {
                 return new NotFoundViewResult("UsersNotFound");

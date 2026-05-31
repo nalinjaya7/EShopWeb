@@ -18,6 +18,7 @@ namespace EShopWeb.Models
             this.Email = email;
             this.IsActive = isActive;
             this.Password = password;
+            this.ConfirmPassword = password;
             this.RoleName = roleName;
             this.RowVersion = rowVersion;
             this._protector = cryptoParamsProtector;

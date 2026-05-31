@@ -47,6 +47,6 @@ namespace EShopWeb.Models
         [Timestamp]
         public byte[] RowVersion { get; set; }
         [ValidateNever]
-        public virtual List<ProductSubCategoryViewModel> ProductSubCategories { get; set; }
+        public virtual List<ProductSubCategoryViewModel>? ProductSubCategories { get; set; }
     }
 }

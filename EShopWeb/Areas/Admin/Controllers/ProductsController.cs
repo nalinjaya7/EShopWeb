@@ -273,7 +273,7 @@ namespace EShopWeb.Areas.Admin.Controllers
             await TryUpdateModelAsync<ProductViewModel>(product, "", formValProvider, p => p.Name, p => p.ProductSubCategoryID, p => p.ProductCategoryID,
                 p => p.CreatedDate, p => p.BarCode, p => p.RowVersion, p => p.ItemCode, p => p.ReOrderLevel, p => p.TaxInclude, p => p.TaxRate);
             
-            if (ProductImage.ContentType != "image/jpeg")
+            if (ProductImage != null && ProductImage.ContentType != "image/jpeg")
             {
                 ModelState.AddModelError("","Image should be jpg file");
             }

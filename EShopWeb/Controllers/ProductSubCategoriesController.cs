@@ -42,8 +42,6 @@ namespace EShopWeb.Controllers
             ViewData["pageSize"] = _options.PageSize;
             ViewBag.Title = name;
             return View();
-        }
-
-        
+        }        
     }
 }

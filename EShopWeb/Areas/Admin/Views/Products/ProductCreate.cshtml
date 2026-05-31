@@ -19,7 +19,7 @@
 
             <div class="form-group">
                 @Html.Label("Category Name", "Category Name", htmlAttributes: new { @class = "control-label", @for = "ProductSubCategoryID" })
-                @Html.DropDownListFor(model => model.ProductSubCategoryID, (List<SelectListItem>)ViewData["ProductSubCategoryID"], htmlAttributes: new { @class = "form-control", placeholder = "SubCategory Name" })
+                @Html.DropDownListFor(model => model.ProductSubCategoryID, null, htmlAttributes: new { @class = "form-control", placeholder = "SubCategory Name" })
                 @Html.ValidationMessageFor(model => model.ProductSubCategoryID, "", new { @class = "text-danger" })
             </div>
 

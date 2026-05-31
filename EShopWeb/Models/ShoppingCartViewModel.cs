@@ -1,10 +1,8 @@
 ﻿using EShopModels;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using EShopWeb.Common;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-using System.Security.Cryptography.Xml;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EShopWeb.Models
 {
@@ -59,7 +57,7 @@ namespace EShopWeb.Models
         [Timestamp]
         public byte[] RowVersion { get; set; }
         [ValidateNever]
-        public EShopUser EShopUser { get; set; }
+        public EShopUser? EShopUser { get; set; }
         [ValidateNever]
         public List<ShoppingCartItemViewModel> Items { get; set; }
 

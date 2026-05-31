@@ -99,9 +99,9 @@ namespace EShopWeb.Models
         }
          
         [ValidateNever]
-        public virtual ProductViewModel Product { get; set; }
+        public virtual ProductViewModel? Product { get; set; }
         [ValidateNever]
-        public virtual UnitTypeViewModel UnitType { get; set; }
+        public virtual UnitTypeViewModel? UnitType { get; set; }
         [NotMapped]
         public string EnID
         {

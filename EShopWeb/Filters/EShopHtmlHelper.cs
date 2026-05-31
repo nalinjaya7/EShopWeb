@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace EShopWeb
 {

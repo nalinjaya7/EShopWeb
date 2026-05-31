@@ -1,12 +1,11 @@
 ﻿
 using EShopModels;
 using EShopModels.Repository;
-using Microsoft.Data.SqlClient; 
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Drawing.Printing;
 
 namespace EShopRepository.Repositories
 {

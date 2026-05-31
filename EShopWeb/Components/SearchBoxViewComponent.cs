@@ -4,7 +4,6 @@ using EShopWeb.Common;
 using EShopWeb.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Data;
-using System.Security.Claims;
 
 namespace EShopWeb.Components
 {

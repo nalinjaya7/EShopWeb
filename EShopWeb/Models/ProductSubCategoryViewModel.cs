@@ -53,8 +53,23 @@ namespace EShopWeb.Models
         [Timestamp]
         public byte[] RowVersion { get; set; }
         [ValidateNever]
-        public virtual ProductCategoryViewModel ProductCategory { get; set; }
+        public virtual ProductCategoryViewModel? ProductCategory { get; set; }
         [ValidateNever]
-        public virtual List<ProductViewModel> Products { get; set; }
+        public virtual List<ProductViewModel>? Products { get; set; }
+        [Display(Name = "Category Name")]
+        public string ProductCategoryName
+        {
+            get
+            {
+                if(ProductCategory == null)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return ProductCategory.Name;
+                }
+            }
+        }
     }
 }

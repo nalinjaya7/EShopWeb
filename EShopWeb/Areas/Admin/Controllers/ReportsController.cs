@@ -1,7 +1,6 @@
 ﻿using EShopModels;
 using EShopModels.Common;
 using EShopModels.Services;
-using EShopServices.Services;
 using EShopWeb.Areas.Admin.Models;
 using EShopWeb.Common;
 using EShopWeb.Filters;

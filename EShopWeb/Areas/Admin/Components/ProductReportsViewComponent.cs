@@ -48,12 +48,12 @@ namespace EShopWeb.Areas.Admin.Components
             }
             string USERNAME = ""; string EMAILID = ""; string Name = "";
             string exception = await response.Content.ReadAsStringAsync();
-            if (HttpContext.User.Identity.IsAuthenticated)
+            if (HttpContext.User.Identity != null && HttpContext.User.Identity.IsAuthenticated)
             {
-                Claim claim = HttpContext.User.Claims.Where(b => b.Type == "USERNAME").FirstOrDefault();
+                Claim claim = HttpContext.User.Claims.Where(b => b.Type == "USERNAME").First();
                 USERNAME = claim.Value;
 
-                claim = HttpContext.User.Claims.Where(b => b.Type == "EMAILID").FirstOrDefault();
+                claim = HttpContext.User.Claims.Where(b => b.Type == "EMAILID").First();
                 EMAILID = claim.Value;
 
                 Name = HttpContext.User.Identity.Name;
