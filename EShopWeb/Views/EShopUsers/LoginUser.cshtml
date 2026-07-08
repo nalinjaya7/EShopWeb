@@ -10,6 +10,7 @@
     </div>
     <form novalidate asp-action="LoginUser" asp-controller="EShopUsers" method="post">
         <div asp-validation-summary="All" class="text-danger"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
         <div class="field">
             <input asp-for="UserName" required />
             <label asp-for="UserName"></label>

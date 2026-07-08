@@ -29,7 +29,9 @@
         </div>
         @if (User.Identity.IsAuthenticated)
         {
-            <input type="button" id="filterButton" ng-click='open(product)' name="add_to_cart" class="btn btn-info addtocartbutton" value="Add to Cart" />
+            <button id="filterButton" ng-click='open(product)' name="add_to_cart" class="btn btn-info addtocartbutton" value="Add to Cart">
+                <i class="glyphicon glyphicon-shopping-cart"></i> Add to Cart
+            </button>            
         }  
     </div>
 </div> 
@@ -42,6 +44,7 @@
 
         tmhDynamicLocale.set(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(config["CurrentCulture:UICulture"])));
         $scope.id = 0;
+        $scope.Quantity=1;
         $scope.product = null;
         $scope.open = function (product) {
             $scope.product = product;
@@ -64,7 +67,7 @@
         $scope.alerts = [];
         var $ctrl = this;
         $scope.productobj = product;
-        $scope.Quantity=0; 
+        $scope.Quantity=1; 
 
         $ctrl.ok = function () { 
         if ($scope.Quantity > 0 && $scope.productobj != null)

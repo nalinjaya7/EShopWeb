@@ -51,7 +51,7 @@ namespace EShopWeb.Controllers
         {
             FormValueProvider formValProvider = new(BindingSource.Form, HttpContext.Request.Form, CultureInfo.InvariantCulture);
             LoginView user = new("", "", false);
-            await TryUpdateModelAsync<LoginView>(user, "", formValProvider, p => p.UserName, p => p.Password, p => p.RememberMe);
+            await TryUpdateModelAsync<LoginView>(user, "", formValProvider, p => p.UserName, p => p.Password, p => p.RememberMe,p=>p.ReturnUrl);
             ViewData["Title"] = "Log in";
            
             if (ModelState.IsValid)
