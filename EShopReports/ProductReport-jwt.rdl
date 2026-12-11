@@ -9,7 +9,7 @@
       <am:Name>SSDTRS</am:Name>
       <am:Version>17.14.37301.10</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-05-24T19:40:24.6731253Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-08-04T17:44:56.2255116Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
   <AutoRefresh>0</AutoRefresh>
@@ -35,9 +35,11 @@
             <Value>=Parameters!ToDate.Value</Value>
           </QueryParameter>
         </QueryParameters>
-        <CommandText> select p.ID,p.Name,ci.Quantity,ci.UnitPrice,ci.LineDiscount,ci.CreatedDate
- from Products p inner join ShoppingCartItems ci on ci.ProductID = p.ID
+        <CommandText>select p.ID,p.Name,ci.Quantity,ci.UnitPrice,ci.LineDiscount,ci.CreatedDate,u.Name AS UnitName
+ from Products p inner join ShoppingCartItems ci on ci.ProductID = p.ID 
+ LEFT JOIN UnitTypes u ON u.ID = ci.UnitTypeID
 where p.ID = @ProductID and ci.CreatedDate between @FromDate AND @ToDate</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
       <Fields>
         <Field Name="ID">
@@ -63,6 +65,10 @@ where p.ID = @ProductID and ci.CreatedDate between @FromDate AND @ToDate</Comman
         <Field Name="CreatedDate">
           <DataField>CreatedDate</DataField>
           <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="UnitName">
+          <DataField>UnitName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
       </Fields>
     </DataSet>
@@ -269,7 +275,7 @@ where p.ID = @ProductID and ci.CreatedDate between @FromDate AND @ToDate</Comman
                       <Color>#5c5c5c</Color>
                     </Style>
                     <ChartAxisTitle>
-                      <Caption />
+                      <Caption>=First(Fields!UnitName.Value, "ProductDataSet")</Caption>
                       <Style>
                         <FontSize>9pt</FontSize>
                         <Color>#5c5c5c</Color>
