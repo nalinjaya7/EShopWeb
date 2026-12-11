@@ -5,17 +5,18 @@
     border-radius: 5px;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 }
-
+ 
 .regcontainer .title {
     font-size: 1.78rem;
     font-weight: 600;
     text-align: center;
-    line-height: 100px;
+    line-height: 70px;
     color: #fff;
     user-select: none;
     border-radius: 15px 15px 0 0;
     background: linear-gradient(-135deg, #0dcaf0, #0dcaf0);
 }
+ 
  
 .regcontainer .title::before {
     content: "";
@@ -27,6 +28,8 @@
     border-radius: 5px;
     background: linear-gradient(135deg, #71b7e6, #9b59b6);
 }
+
+ 
 
 .content form .user-details {
     display: flex;
@@ -147,7 +150,7 @@ form .button input:hover {
     .regcontainer {
         max-width: 100%;
     }
-
+ 
     form .user-details .input-box {
         margin-bottom: 15px;
         width: 100%;
@@ -171,36 +174,37 @@ form .button input:hover {
 @media(max-width: 459px) {
     .regcontainer .content .category {
         flex-direction: column;
-    }
+    } 
 }
 
 
 @media screen and (max-width: 1400px) {
     .regcontainer {
         margin: 10% 14%;
-    }
+    } 
 }
 
 @media screen and (max-width: 1200px) {
     .regcontainer {
         margin: 10% 15%;
-    }
+    } 
 }
 
 @media screen and (max-width: 992px) {
     .regcontainer {
         margin: 10% 16%;
-    }
+    } 
 }
 
 @media screen and (max-width: 768px) {
     .regcontainer {
         margin: 10% 16%;
-    }
+    } 
 }
 
 @media screen and (max-width: 600px) {
     .regcontainer {
         margin: 10% 12%;
-    }
+    } 
 }
+

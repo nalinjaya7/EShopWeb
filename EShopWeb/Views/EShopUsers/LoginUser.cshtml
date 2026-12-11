@@ -1,39 +1,44 @@
 ﻿@using EShopModels.Common
 @model LoginView
- 
+
 <link rel="stylesheet" href="~/css/login.css" />
 
-
-<div class="wrapper">
+<div class="logincontainer">
     <div class="title">
         Login
     </div>
-    <form novalidate asp-action="LoginUser" asp-controller="EShopUsers" method="post">
+    <div class="content">
+        <form novalidate asp-action="LoginUser" asp-controller="EShopUsers" method="post" class="form-horizontal">
         <div asp-validation-summary="All" class="text-danger"></div>
         <input type="hidden" asp-for="ReturnUrl" />
-        <div class="field">
-            <input asp-for="UserName" required />
-            <label asp-for="UserName"></label>
-        </div>
-        <div class="field">
-            <input asp-for="Password" required />
-            <label asp-for="Password"></label>
-        </div>
-        <div class="content">
-            <div class="checkbox">
+        <div class="user-details">
+            <div class="input-box">
+                <label asp-for="UserName" class="details"></label>
+                <input asp-for="UserName" required />                    
+            </div>
+            <div class="input-box">
+                <label asp-for="Password" class="details"></label>
+                <input asp-for="Password" required />                
+            </div>
+            <div class="input-box">
+                <div class="forgotpassword-link">
+                    <a asp-action="ForgotPassword" asp-controller="EShopUsers">Forgot Password</a>
+                </div>
+            </div>
+            <div style="display: inline-flex;padding:0px 30% 5px 30%;" class="checkbox">
                 <input asp-for="RememberMe" type="checkbox" class="rememberme" id="RememberMe">
                 <label asp-for="RememberMe"></label>
-            </div> 
-        </div>
-        <div class="field">
-            <input type="submit" value="Login">
-        </div>
-        <div class="signup-link">
-            Not a member? <a asp-action="Register" asp-controller="EShopUsers">Signup now</a> 
-        </div>
+            </div>
+            <div class="input-box">
+                <input type="submit" class="btnsubmit" value="Login">
+            </div>
+            <div class="signup-link">
+                Not a member? <a asp-action="Register" asp-controller="EShopUsers">Signup now</a>
+            </div>
+            </div>
     </form>
 </div>
- 
+</div>
  
 @section Scripts {
     @{
