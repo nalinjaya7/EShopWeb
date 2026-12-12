@@ -73,9 +73,9 @@ namespace EShopServices.Services
             return await _EShopUserRepository.ValidatePasswordResetAsync(code, email);
         }
 
-        public async Task<object> ChangePasswordAsync(int id, string oldPassword, string password, string confirmPassword)
+        public async Task<object> ChangePasswordAsync(int id, string password, string confirmPassword)
         {
-            return await _EShopUserRepository.ChangePasswordAsync(id, oldPassword, password, confirmPassword);
+            return await _EShopUserRepository.ChangePasswordAsync(id, password, confirmPassword);
         }
 
         public EShopUser GetUser(int id)

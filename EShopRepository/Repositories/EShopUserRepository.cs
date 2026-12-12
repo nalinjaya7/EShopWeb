@@ -261,7 +261,7 @@ namespace EShopRepository.Repositories
             return activeUserCount;
         }
 
-        public async Task<object> ChangePasswordAsync(int id, string oldPassword, string password, string confirmPassword)
+        public async Task<object> ChangePasswordAsync(int id, string password, string confirmPassword)
         {
             int result = 0;
             using (SqlConnection sqlConnect = new SqlConnection(ConnectionString))
@@ -269,8 +269,7 @@ namespace EShopRepository.Repositories
                 await sqlConnect.OpenAsync();
                 SqlCommand cmd = new SqlCommand("ChangePassword", sqlConnect);
                 cmd.CommandType = System.Data.CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@ID", id);
-                cmd.Parameters.AddWithValue("@oldPassword", oldPassword);
+                cmd.Parameters.AddWithValue("@ID", id); 
                 cmd.Parameters.AddWithValue("@password", password);
                 object? resultobject = await cmd.ExecuteNonQueryAsync();
                 result = (resultobject != null && resultobject != DBNull.Value) ? Convert.ToInt32(resultobject) : 0;

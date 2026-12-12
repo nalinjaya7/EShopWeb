@@ -15,7 +15,7 @@ namespace EShopModels.Repository
         Task<object> ChangeAdminUserAsync(EShopUser userObj);
         Task<object> UpdatePasswordResetCodeAsync(string email, int number);
         Task<object> ValidatePasswordResetAsync(string code, string email);
-        Task<object> ChangePasswordAsync(int id, string oldPassword, string password, string confirmPassword);
+        Task<object> ChangePasswordAsync(int id, string password, string confirmPassword);
         EShopUser GetUser(int id);
     }
 }

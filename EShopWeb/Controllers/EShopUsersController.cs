@@ -296,7 +296,7 @@ namespace EShopWeb.Controllers
             int Id = (int)await _EShopUserService.ValidatePasswordResetAsync(code, email);
             if (Id > 0)
             {
-                Common.ChangePassword change = new Common.ChangePassword(Id, "", "", "", _cryptoParams);
+                Common.ChangePassword change = new Common.ChangePassword(Id, "", "", _cryptoParams);
                 return Redirect("ChangePassword/" + change.EnID);
             }
             else
@@ -313,7 +313,7 @@ namespace EShopWeb.Controllers
         public IActionResult ChangePassword(int id)
         {
             ViewData["Title"] = "Change Password";
-            Common.ChangePassword pass = new Common.ChangePassword(id, "", "", "", _cryptoParams);
+            Common.ChangePassword pass = new Common.ChangePassword(id, "", "", _cryptoParams);
             return View("ChangePassword", pass);
         }
 
@@ -351,8 +351,8 @@ namespace EShopWeb.Controllers
         {
             ViewData["Title"] = "Change Password";
             FormValueProvider formValProvider = new(BindingSource.Form, HttpContext.Request.Form, CultureInfo.InvariantCulture);
-            Common.ChangePassword change = new Common.ChangePassword(id, "", "", "", _cryptoParams);
-            await TryUpdateModelAsync<Common.ChangePassword>(change, "", formValProvider, p => p.OldPassword, p => p.Password, p => p.ConfirmPassword);
+            Common.ChangePassword change = new Common.ChangePassword(id,"", "", _cryptoParams);
+            await TryUpdateModelAsync<Common.ChangePassword>(change, "", formValProvider, p => p.Password, p => p.ConfirmPassword);
             EncryptDecrypt encrypt = new();
 
             EShopUser user = _EShopUserService.GetUser(id);
@@ -368,17 +368,13 @@ namespace EShopWeb.Controllers
             else if (change.Password.Contains(user.LastName.Trim(), StringComparison.CurrentCultureIgnoreCase))
             {
                 ModelState.AddModelError("Password", "Password cannot contain lastname!");
-            }
-            else if (encrypt.Encryptor(change.OldPassword.Trim()) != user.Password.Trim())
-            {
-                ModelState.AddModelError("", "old Password is not correct!");
-            }
+            } 
 
             TryValidateModel(change);
 
             if (ModelState.IsValid)
             {               
-                object result = await _EShopUserService.ChangePasswordAsync(id, encrypt.Encryptor(change.OldPassword), encrypt.Encryptor(change.Password), encrypt.Encryptor(change.ConfirmPassword));
+                object result = await _EShopUserService.ChangePasswordAsync(id, encrypt.Encryptor(change.Password), encrypt.Encryptor(change.ConfirmPassword));
                 if (result != null && (int)result > 0)
                 {
                     return View("PasswordUpdateSuccess");

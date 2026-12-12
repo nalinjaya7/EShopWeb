@@ -8,20 +8,15 @@ namespace EShopWeb.Common
     public class ChangePassword
     {
         private readonly CryptoParamsProtector _protector; 
-        public ChangePassword(int iD, string oldPassword, string password, string confirmPassword, CryptoParamsProtector cryptoParamsProtector)
-        {
-            this.OldPassword = oldPassword;
+        public ChangePassword(int iD,string password, string confirmPassword, CryptoParamsProtector cryptoParamsProtector)
+        { 
             this.Password = password;
             this.ConfirmPassword = confirmPassword;
             this.ID = iD;
             this._protector = cryptoParamsProtector;
         }
         [Required]
-        private int ID { get; set; }
-        [Required]
-        [Display(Name = "Old Password")]
-        [DataType(DataType.Password)]
-        public string OldPassword { get; set; }
+        private int ID { get; set; }         
         [Required]
         [Display(Name = "New Password")]
         [DataType(DataType.Password)]
